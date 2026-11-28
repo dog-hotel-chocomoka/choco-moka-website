@@ -17,6 +17,10 @@
     <link rel="alternate" hreflang="en" href="https://chocomoka.com/school.html?lang=en">
     <link rel="alternate" hreflang="x-default" href="https://chocomoka.com/school.html">
 
+    <!-- 隣接ページ事前プリフェッチ（スマホでのページ切り替えを体感ゼロ秒へ超高速化） -->
+    <link rel="prefetch" href="index.html" as="document">
+    <link rel="prefetch" href="sitter.html" as="document">
+
     <!-- OGP & Twitter Cards（スマホSNS・LINEシェア表示最適化） -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="【高石市・堺市・和泉市】小型犬専門のしつけ教室＆犬の幼稚園 チョコ＆モカ｜1日3組限定">
@@ -46,7 +50,7 @@
     <!-- 静的ビルド済み軽量CSS -->
     <link rel="stylesheet" href="style.min.css">
 
-    <!-- Core Web Vitals（LCP / INP / CLS）徹底最適化 ＆ 金塊色・アコーディオン・モーダルCSS -->
+    <!-- Core Web Vitals（LCP / INP / CLS）徹底最適化 ＆ 高速ナビ・マップ均等サイズCSS -->
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       html, body {
@@ -58,9 +62,38 @@
         padding-right: 0;
       }
       .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 660px; }
-      button, a, label, input, summary { touch-action: manipulation; }
+      button, a, label, input, summary {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
       img, svg, iframe { max-width: 100%; height: auto; }
       body { text-rendering: optimizeSpeed; -webkit-font-smoothing: antialiased; }
+
+      /* スマホナビゲーションの超高速レスポンス＆タップフィードバック */
+      .fast-nav-link {
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: transform 0.08s ease, background-color 0.08s ease, opacity 0.08s ease;
+      }
+      .fast-nav-link:active {
+        transform: scale(0.95);
+        opacity: 0.88;
+      }
+
+      /* PC表示で店舗情報カードとGoogleマップの高さを完全一致させる設定 */
+      @media (min-width: 768px) {
+        #map-container {
+          height: 100% !important;
+          min-height: 100% !important;
+        }
+        #map-container iframe {
+          width: 100% !important;
+          height: 100% !important;
+          min-height: 100% !important;
+          display: block;
+        }
+      }
 
       .text-red-highlight {
         color: #DC2626;
@@ -336,7 +369,7 @@
           "url": "https://chocomoka.com/school.html",
           "name": "【高石市・堺市・和泉市】小型犬専門のしつけ教室＆犬の幼稚園 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-11-28",
+          "dateModified": "2026-11-29",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "mainEntity": {"@id": "https://chocomoka.com/school.html#service"},
           "speakable": {
@@ -392,10 +425,10 @@
 </head>
 <body class="antialiased leading-relaxed pb-24">
 
-    <!-- 共通ヘッダー（ワンクリック英語切替ボタン搭載・NAP統一） -->
+    <!-- 共通ヘッダー（ワンクリック英語切替ボタン搭載・NAP統一・超高速ページ遷移対応） -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex justify-between items-center gap-1.5 sm:gap-2">
-            <a href="index.html" class="flex items-center space-x-2 shrink-0 group text-left py-1">
+            <a href="index.html" data-fast-nav class="fast-nav-link flex items-center space-x-2 shrink-0 group text-left py-1">
                 <img src="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp" alt="堺市・高石市・和泉市・大阪狭山市・岸和田市の小型犬専門の社会化教室・しつけ教室・犬の幼稚園＆ペットホテル チョコ＆モカ ロゴ" width="48" height="48" class="h-10 sm:h-12 w-auto object-contain" fetchpriority="high" decoding="sync" onerror="this.onerror=null; this.src='logo.jpg';">
                 <div class="min-w-0">
                     <p class="text-[9px] sm:text-xs font-bold text-amber-900 leading-none mb-0.5 truncate" data-i18n="header_sub">小型犬専門の社会化教室＆ペットホテル</p>
@@ -404,7 +437,7 @@
             </a>
             
             <nav class="hidden md:flex flex-1 justify-center items-center space-x-2 text-xs font-bold" aria-label="メインナビゲーション">
-                <a href="index.html" class="bg-amber-800 hover:bg-amber-900 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
+                <a href="index.html" data-fast-nav class="fast-nav-link bg-amber-800 hover:bg-amber-900 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
                     <span data-i18n="nav_hotel">ペットホテル（TOP）</span>
                 </a>
@@ -412,7 +445,7 @@
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
                     <span data-i18n="nav_school">しつけ教室・幼稚園</span>
                 </a>
-                <a href="sitter.html" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
+                <a href="sitter.html" data-fast-nav class="fast-nav-link bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                     <span data-i18n="nav_sitter">ペットシッター・散歩代行</span>
                 </a>
@@ -430,10 +463,11 @@
             </div>
         </div>
 
-        <nav aria-label="モバイルナビゲーション" class="md:hidden bg-emerald-50/90 border-t border-emerald-200 px-2 py-1.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
-            <a href="index.html" class="bg-white text-amber-900 border border-amber-300 px-3 py-1.5 rounded-full shrink-0" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
-            <a href="school.html" class="bg-emerald-700 text-white px-3 py-1.5 rounded-full shrink-0 shadow-sm" aria-current="page" data-i18n="m_nav_school">🏫 しつけ教室・幼稚園</a>
-            <a href="sitter.html" class="bg-white text-blue-800 border border-blue-300 px-3 py-1.5 rounded-full shrink-0" data-i18n="m_nav_sitter">🐾 ペットシッター</a>
+        <!-- スマホ専用超高速切り替えナビゲーション（タップ遅延ゼロ化・即座にページ遷移） -->
+        <nav aria-label="モバイルナビゲーション" class="md:hidden bg-emerald-50/95 border-t border-emerald-200 px-2 py-1.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
+            <a href="index.html" data-fast-nav class="fast-nav-link bg-white active:bg-amber-100 text-amber-950 border border-amber-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
+            <a href="school.html" class="bg-emerald-700 text-white px-3 py-1.5 rounded-full shrink-0 shadow-sm inline-flex items-center justify-center min-h-[36px]" aria-current="page" data-i18n="m_nav_school">🏫 しつけ教室・幼稚園</a>
+            <a href="sitter.html" data-fast-nav class="fast-nav-link bg-white active:bg-blue-100 text-blue-950 border border-blue-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_sitter">🐾 ペットシッター</a>
         </nav>
     </header>
 
@@ -692,7 +726,7 @@
             </div>
         </section>
 
-        <!-- ⑤ 小型犬オーナー様の声（Student & Owner Feedback・常時6件表示・ボタン削除済み） -->
+        <!-- ⑤ 小型犬オーナー様の声（Student & Owner Feedback・常時6件表示） -->
         <section id="school-voice" class="cv-auto py-10 sm:py-16 bg-emerald-50/40 border-b border-emerald-100">
             <div class="max-w-5xl mx-auto px-4 space-y-6">
                 <div class="text-center max-w-3xl mx-auto">
@@ -856,7 +890,7 @@
             </div>
         </section>
 
-        <!-- ⑥ FAQ（スマホ2行見出し＋折りたたみアコーディオン仕様・重複エリアブロック削除済み） -->
+        <!-- ⑥ FAQ（スマホ2行見出し＋折りたたみアコーディオン仕様） -->
         <section id="area-faq" class="cv-auto py-10 sm:py-16 bg-emerald-50/30 border-b border-emerald-100">
             <div class="max-w-5xl mx-auto px-4">
                 <h2 class="text-lg sm:text-2xl font-extrabold text-emerald-950 text-center mb-6 leading-snug" data-i18n-html="faq_h2">
@@ -960,7 +994,7 @@
             </div>
         </section>
 
-        <!-- ⑧ 店舗情報・アクセス（NAP完全一致・スッキリ整理版） -->
+        <!-- ⑧ 店舗情報・アクセス（PC表示で店舗情報カードとGoogleマップの大きさを完全一致） -->
         <section id="access" class="py-10 sm:py-12 bg-white border-b border-emerald-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-6">
@@ -969,8 +1003,8 @@
                         店舗情報・アクセス<br class="sm:hidden">（高石市から車30分圏内対応）
                     </h2>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-amber-50/40 p-5 rounded-2xl border border-amber-200 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                    <div id="access-info-card" class="bg-amber-50/40 p-5 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between">
                         <dl class="space-y-2.5 text-xs sm:text-sm">
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_name">店名</dt><dd class="font-bold" data-i18n="acc_v_name">小型犬専門の社会化教室＆ペットホテル チョコ＆モカ</dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_addr">住所</dt><dd class="font-bold" data-i18n-html="acc_v_addr">〒592-0004 大阪府高石市高師浜４丁目８−１６<br><span class="text-xs font-normal text-gray-600">（南海高師浜線「高師浜駅」徒歩3分 / 羽衣駅・東羽衣駅車5分 / 駐車場1台）</span></dd></div>
@@ -982,11 +1016,11 @@
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_mail">メール</dt><dd><a href="mailto:admin@chocomoka.com" class="font-bold text-amber-900 underline">admin@chocomoka.com</a></dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_hours">営業時間</dt><dd data-i18n="acc_v_hours">9:00〜19:00（不定休・1日3組限定）</dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_reg">動物取扱業</dt><dd data-i18n-html="acc_v_reg">大阪府第5186ー2号（保管）<br><span class="font-bold text-emerald-900">ドッグトレーナー兼オーナー：齋藤 健太郎</span></dd></div>
-                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">関連ページ</dt><dd class="space-x-2"><a href="index.html" class="text-amber-800 underline font-bold" data-i18n="rel_hotel">ペットホテルTOP</a> / <a href="save_school_blog.html" class="text-emerald-700 underline font-bold" data-i18n="rel_voice">小型犬オーナー様の声</a> / <a href="sitter.html" class="text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
+                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">関連ページ</dt><dd class="space-x-2"><a href="index.html" data-fast-nav class="fast-nav-link text-amber-800 underline font-bold" data-i18n="rel_hotel">ペットホテルTOP</a> / <a href="save_school_blog.html" class="text-emerald-700 underline font-bold" data-i18n="rel_voice">小型犬オーナー様の声</a> / <a href="sitter.html" data-fast-nav class="fast-nav-link text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
                         </dl>
                     </div>
 
-                    <div id="map-container" class="relative h-72 md:h-auto min-h-[280px] rounded-2xl overflow-hidden border border-amber-200 shadow-sm bg-emerald-50/70 flex flex-col items-center justify-center p-4 text-center">
+                    <div id="map-container" class="relative h-72 md:h-full rounded-2xl overflow-hidden border border-amber-200 shadow-sm bg-emerald-50/70 flex flex-col items-center justify-center p-4 text-center">
                         <svg class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none" viewBox="0 0 400 280" fill="none" aria-hidden="true">
                             <rect width="400" height="280" fill="#ECFDF5"/>
                             <path d="M0 70 L400 130" stroke="#D1FAE5" stroke-width="18"/>
@@ -1018,10 +1052,10 @@
     <footer class="bg-amber-950 text-amber-200 py-6 text-center text-xs w-full">
         <div class="max-w-4xl mx-auto px-4 space-y-2">
             <div class="flex justify-center flex-wrap gap-4 font-bold text-amber-300">
-                <a href="index.html" class="hover:underline" data-i18n="rel_hotel">ペットホテルTOP</a>
+                <a href="index.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="rel_hotel">ペットホテルTOP</a>
                 <a href="school.html" class="hover:underline" data-i18n="nav_school">しつけ教室・幼稚園</a>
                 <a href="save_school_blog.html" class="hover:underline" data-i18n="rel_voice">小型犬オーナー様の声</a>
-                <a href="sitter.html" class="hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
+                <a href="sitter.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
             </div>
             <p class="font-bold text-white" data-i18n="acc_v_name">小型犬専門の社会化教室＆ペットホテル チョコ＆モカ</p>
             <p class="text-amber-300">〒592-0004 大阪府高石市高師浜４丁目８−１６ / TEL: 070-9440-8118</p>
@@ -1119,6 +1153,34 @@
         };
 
         const DEFAULT_SCHOOL_IMG = 'dog-training-puppy-kindergarten-sakai-takaishi-izumi-chocomoka.webp';
+
+        /* スマホでのページ遷移（index.html / sitter.html）を遅延ゼロで超高速実行 */
+        (function setupInstantMobileNavigation() {
+            const prefetched = new Set();
+            function warmPrefetch(href) {
+                if (!href || prefetched.has(href)) return;
+                prefetched.add(href);
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = href;
+                link.as = 'document';
+                document.head.appendChild(link);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('a[data-fast-nav]').forEach(anchor => {
+                    const href = anchor.getAttribute('href');
+                    if (!href) return;
+                    anchor.addEventListener('touchstart', () => warmPrefetch(href), { passive: true });
+                    anchor.addEventListener('pointerenter', () => warmPrefetch(href), { passive: true });
+                    anchor.addEventListener('click', function(e) {
+                        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        window.location.assign(href);
+                    });
+                });
+            });
+        })();
 
         /* ワンクリック英語/日本語切替辞書（全セクション・体験談・コラム完全対応） */
         const I18N_EN = {
