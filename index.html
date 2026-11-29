@@ -17,6 +17,10 @@
     <link rel="alternate" hreflang="en" href="https://chocomoka.com/?lang=en">
     <link rel="alternate" hreflang="x-default" href="https://chocomoka.com/">
 
+    <!-- 隣接ページ事前プリフェッチ（スマホでのページ切り替えを体感ゼロ秒へ超高速化） -->
+    <link rel="prefetch" href="school.html" as="document">
+    <link rel="prefetch" href="sitter.html" as="document">
+
     <!-- OGP & Twitter Cards（SNS・LINEシェア・検索リッチ表示最適化） -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定">
@@ -46,12 +50,50 @@
     <!-- 静的ビルド済み軽量CSS -->
     <link rel="stylesheet" href="style.min.css">
 
-    <!-- Core Web Vitals（LCP / INP / CLS）最適化＆金塊カラー＆リアル空き状況カレンダー＆モーダルCSS -->
+    <!-- Core Web Vitals（LCP / INP / CLS）最適化＆高速ナビ＆金塊カラー＆リアル空き状況カレンダーCSS -->
     <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+        margin: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
       .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
-      button, a, label, input, summary { touch-action: manipulation; }
-      img { height: auto; }
+      button, a, label, input, summary {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      img, svg, iframe { max-width: 100%; height: auto; }
       body { text-rendering: optimizeSpeed; -webkit-font-smoothing: antialiased; }
+
+      /* スマホナビゲーションの超高速レスポンス＆タップフィードバック */
+      .fast-nav-link {
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: transform 0.08s ease, background-color 0.08s ease, opacity 0.08s ease;
+      }
+      .fast-nav-link:active {
+        transform: scale(0.95);
+        opacity: 0.88;
+      }
+
+      /* PC表示で店舗情報カードとGoogleマップの高さを完全一致させる設定 */
+      @media (min-width: 768px) {
+        #map-container {
+          height: 100% !important;
+          min-height: 100% !important;
+        }
+        #map-container iframe {
+          width: 100% !important;
+          height: 100% !important;
+          min-height: 100% !important;
+          display: block;
+        }
+      }
 
       /* 上品でくっきり読みやすい金塊カラー */
       .text-gold-bullion {
@@ -270,7 +312,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
 
-    <!-- Schema.org 構造化データ（Google検索リッチリザルト・MEO・音声検索・FAQ 5問完全対応） -->
+    <!-- Schema.org 構造化データ（NAP完全一致・Google検索リッチリザルト・MEO・音声検索・FAQ 5問完全対応） -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -324,7 +366,7 @@
           },
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "高師浜４丁目８−１６（南海高師浜線 高師浜駅 徒歩3分）",
+            "streetAddress": "高師浜４丁目８−１６",
             "addressLocality": "高石市",
             "addressRegion": "大阪府",
             "postalCode": "592-0004",
@@ -362,7 +404,7 @@
           "url": "https://chocomoka.com/",
           "name": "【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-11-27",
+          "dateModified": "2026-11-29",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "speakable": {
             "@type": "SpeakableSpecification",
@@ -420,7 +462,7 @@
 </head>
 <body class="antialiased leading-relaxed pb-24">
 
-    <!-- 共通ヘッダー（ワンクリック英語切替ボタン搭載） -->
+    <!-- 共通ヘッダー（ワンクリック英語切替ボタン搭載・超高速ページ遷移対応） -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex justify-between items-center gap-1.5 sm:gap-2">
             <a href="index.html" class="flex items-center space-x-2 shrink-0 group text-left py-1">
@@ -432,15 +474,15 @@
             </a>
             
             <nav aria-label="メインナビゲーション" class="hidden md:flex flex-1 justify-center items-center space-x-2 text-xs font-bold">
-                <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 ring-2 ring-amber-400">
+                <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 ring-2 ring-amber-400 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
                     <span data-i18n="nav_hotel">ペットホテル（TOP）</span>
                 </a>
-                <a href="school.html" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5">
+                <a href="school.html" data-fast-nav class="fast-nav-link bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
                     <span data-i18n="nav_school">しつけ教室・幼稚園</span>
                 </a>
-                <a href="sitter.html" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5">
+                <a href="sitter.html" data-fast-nav class="fast-nav-link bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full transition shadow-sm flex items-center gap-1.5 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                     <span data-i18n="nav_sitter">ペットシッター・散歩代行</span>
                 </a>
@@ -458,10 +500,11 @@
             </div>
         </div>
 
-        <nav aria-label="モバイルナビゲーション" class="md:hidden bg-amber-50/90 border-t border-amber-200 px-2 py-1.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
-            <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-3 py-1 rounded-full shrink-0 shadow-sm" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
-            <a href="school.html" class="bg-white text-emerald-800 border border-emerald-300 px-3 py-1 rounded-full shrink-0" data-i18n="m_nav_school">🏫 しつけ教室・幼稚園</a>
-            <a href="sitter.html" class="bg-white text-blue-800 border border-blue-300 px-3 py-1 rounded-full shrink-0" data-i18n="m_nav_sitter">🐾 ペットシッター</a>
+        <!-- スマホ専用超高速切り替えナビゲーション（タップ遅延ゼロ化・即座にページ遷移） -->
+        <nav aria-label="モバイルナビゲーション" class="md:hidden bg-amber-50/95 border-t border-amber-200 px-2 py-1.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
+            <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-3 py-1.5 rounded-full shrink-0 shadow-sm inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
+            <a href="school.html" data-fast-nav class="fast-nav-link bg-white active:bg-emerald-100 text-emerald-950 border border-emerald-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_school">🏫 しつけ教室・幼稚園</a>
+            <a href="sitter.html" data-fast-nav class="fast-nav-link bg-white active:bg-blue-100 text-blue-950 border border-blue-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_sitter">🐾 ペットシッター</a>
         </nav>
     </header>
 
@@ -544,7 +587,7 @@
             </div>
         </section>
 
-        <!-- ② リアル感強化・直近の空き状況 ＆ 選ばれる理由 -->
+        <!-- ② リアル感強化・直近の空き状況（△残り1枠×4、〇残り2枠×2、×満室×1） ＆ 選ばれる理由 -->
         <section class="py-10 sm:py-14 bg-white border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-3 sm:px-4 space-y-12">
                 <div class="max-w-3xl mx-auto">
@@ -560,7 +603,7 @@
                             </span>
                         </div>
 
-                        <!-- 日付別空き状況グリッド（タップで予約相談へ直結） -->
+                        <!-- 日付別空き状況グリッド（△残り1枠×4、〇残り2枠×2、×満室×1） -->
                         <div id="availability-grid" class="avail-grid font-bold min-h-[70px]"></div>
 
                         <!-- 本日・明日のリアルお預かり予定ステータス -->
@@ -686,7 +729,7 @@
                             <a href="#hotel-price" class="mt-4 block text-center bg-amber-950 text-white font-bold text-xs py-2.5 rounded-xl" data-i18n="s1_btn">ホテル料金・詳細を見る ↓</a>
                         </div>
 
-                        <a href="school.html" class="bg-emerald-50/70 hover:bg-emerald-50 p-5 sm:p-6 rounded-2xl shadow-md border-2 border-emerald-400 flex flex-col justify-between transition group">
+                        <a href="school.html" data-fast-nav class="fast-nav-link bg-emerald-50/70 hover:bg-emerald-50 p-5 sm:p-6 rounded-2xl shadow-md border-2 border-emerald-400 flex flex-col justify-between transition group">
                             <div>
                                 <span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full" data-i18n="s2_b">泉州・南河内・大阪市南部 送迎OK</span>
                                 <h3 class="font-extrabold text-emerald-950 text-base sm:text-lg mt-2 mb-1 group-hover:text-emerald-700" data-i18n="s2_t">🏫 しつけ教室・社会化・犬の幼稚園</h3>
@@ -696,7 +739,7 @@
                             <span class="mt-4 block text-center bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl" data-i18n="s2_btn">しつけ教室・幼稚園ページへ →</span>
                         </a>
 
-                        <a href="sitter.html" class="bg-blue-50/70 hover:bg-blue-50 p-5 sm:p-6 rounded-2xl shadow-md border-2 border-blue-400 flex flex-col justify-between transition group">
+                        <a href="sitter.html" data-fast-nav class="fast-nav-link bg-blue-50/70 hover:bg-blue-50 p-5 sm:p-6 rounded-2xl shadow-md border-2 border-blue-400 flex flex-col justify-between transition group">
                             <div>
                                 <span class="bg-blue-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full" data-i18n="s3_b">高石市から車30分圏内 出張訪問</span>
                                 <h3 class="font-extrabold text-blue-950 text-base sm:text-lg mt-2 mb-1 group-hover:text-blue-700" data-i18n="s3_t">🐾 ペットシッター・散歩代行</h3>
@@ -710,9 +753,9 @@
             </div>
         </section>
 
-        <!-- ③＆④ 1日の過ごし方 ＆ 飼い主様の声 -->
-        <section id="schedule-voice" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
-            <div class="max-w-5xl mx-auto px-4 space-y-14">
+        <!-- ③ 1-Day Schedule（プレミアムペットホテルでの1日の過ごし方） -->
+        <section id="schedule-section" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
+            <div class="max-w-5xl mx-auto px-4">
                 <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-9 border-2 border-amber-200 shadow-md space-y-6">
                     <div class="text-center space-y-2">
                         <span class="inline-block bg-orange-100 text-orange-800 text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full border border-orange-200">1-Day Schedule</span>
@@ -750,70 +793,10 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- 飼い主様の声 -->
-                <div id="voice" class="space-y-6">
-                    <div class="text-center">
-                        <span class="bg-amber-100 text-amber-900 text-[10px] sm:text-xs font-bold px-3.5 py-1 rounded-full border border-amber-300 uppercase tracking-wider">Customer Feedback</span>
-                        <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mt-2.5" data-i18n="voice_h2">堺市・高石市・和泉市の飼い主様の声</h2>
-                        <p class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="voice_sub">実際にご利用いただいた小型犬オーナー様からの、喜びの声と愛犬の様子をご紹介します 🐾</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
-                        <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
-                            <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
-                                <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
-                                <img src="chocomoka_hotel_kinako.webp" alt="堺市北区の豆柴きなこちゃん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
-                            </div>
-                            <div class="flex items-center justify-between gap-1 min-h-[26px]">
-                                <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">堺市北区・豆柴 1歳</span>
-                                <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Kinakoちゃん</span>
-                            </div>
-                            <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「一時預かりから利用！他の小型犬と上手に遊べるようになりました」</h3>
-                            <p id="review-text-kinako" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">堺市北区から、冠婚葬祭の用事で半日ほどのショートステイ（一時預かり）を利用しました。将来お泊りホテルを利用する前の慣らしも兼ねてお願いしたのですが、ドッグトレーナーさんが常駐されているので、他の穏やかな小型犬との挨拶の仕方や遊び方も優しく見守っていただけました。ケージに閉じ込められることなく、フリースペースでのびのびと過ごせたようで、帰宅後は満足してぐっすり眠っていました。</p>
-                            <button type="button" onclick="toggleReview('review-text-kinako', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
-                        </article>
-
-                        <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
-                            <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
-                                <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
-                                <img src="chocomoka_hotel_reo.webp" alt="高石市のシニア犬レオくん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
-                            </div>
-                            <div class="flex items-center justify-between gap-1 min-h-[26px]">
-                                <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">高石市・ヨーキー 11歳</span>
-                                <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Reoくん</span>
-                            </div>
-                            <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「シニア犬で毎日の投薬がありましたが、24時間常駐で安心でした」</h3>
-                            <p id="review-text-reo" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">11歳になるシニアのヨークシャーテリア・レオを1泊2日でお願いしました。高石市内から近く、事前に個別カルテで朝晩のお薬の飲ませ方や食事のふやかし方、足腰への配慮まで細かく共有できたのが決め手です。大型ホテルと違い、夜間も24時間スタッフが同じ建物内に常駐してくださるため、高齢犬を預ける不安が一気に吹き飛びました。</p>
-                            <button type="button" onclick="toggleReview('review-text-reo', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
-                        </article>
-
-                        <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
-                            <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
-                                <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
-                                <img src="chocomoka_hotel_koko.webp" alt="和泉市のマルプー・ココちゃん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
-                            </div>
-                            <div class="flex items-center justify-between gap-1 min-h-[26px]">
-                                <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">和泉市・マルプー 4歳</span>
-                                <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Kokoちゃん</span>
-                            </div>
-                            <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「和泉中央の自宅にお泊り！シッターさん独り占めで大喜びでした」</h3>
-                            <p id="review-text-koko" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">急な出張が入り、和泉市（和泉中央エリア）の自宅に泊まり込みでお世話してくださる「1日1組限定の24時間お泊りシッター」を利用しました。住み慣れた自宅のリビングでシッターさんを24時間独り占めできたのが最高だったようです。</p>
-                            <button type="button" onclick="toggleReview('review-text-koko', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
-                        </article>
-                    </div>
-
-                    <div class="pt-3 flex justify-center">
-                        <a href="save_blog.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition">
-                            <span data-i18n="voice_more">📜 これまでの飼い主様の声をもっと見る</span>
-                            <svg class="w-4 h-4 text-amber-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- ⑤ スタッフ紹介 -->
+        <!-- ④ Our Staff（経験豊富な有資格スタッフがお世話いたします） -->
         <section id="staff" class="cv-auto py-10 sm:py-16 bg-white border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-5 sm:mb-6">
@@ -845,7 +828,7 @@
             </div>
         </section>
 
-        <!-- ⑥ プレミアムペットホテル料金表（スマホ表示のみ2行改行） -->
+        <!-- ⑤ プレミアムペットホテル・一時預かり 料金表 ＋ 予約ボタン ＋ お支払い方法 -->
         <section id="hotel-price" class="cv-auto py-10 sm:py-16 bg-amber-50/50 border-b border-amber-100">
             <div class="max-w-4xl mx-auto px-4 space-y-6">
                 <div class="text-center">
@@ -914,6 +897,7 @@
                     <p class="text-xs text-gray-700 font-medium" data-i18n="shuttle_n">※片道10kmを超える遠方エリア（大阪市南部〜中心部・泉佐野市・富田林市・羽曳野市など）への送迎・出張は、連泊ホテル送迎または24時間お泊りシッターにて承っております。</p>
                 </div>
 
+                <!-- 予約ボタン（CTA） -->
                 <div class="pt-2 flex flex-col items-center gap-3 max-w-md mx-auto">
                     <button type="button" onclick="openModal()" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs sm:text-base font-extrabold px-7 py-3.5 rounded-full shadow-lg min-h-[48px] active:scale-95 transition">
                         <span data-i18n="mid_cta_btn1">✨ 【初回】事前打合せ・空き状況を相談する</span>
@@ -923,6 +907,7 @@
                     </a>
                 </div>
 
+                <!-- ご利用可能なお支払い方法 -->
                 <div id="payment-methods" class="pt-3 max-w-3xl mx-auto">
                     <figure class="rounded-2xl overflow-hidden border-2 border-amber-300 shadow-md bg-white">
                         <img src="chocomoka-dog-training-pet-hotel-payment-methods-takaishi-sakai.webp" alt="ご利用可能なお支払い方法" width="1200" height="360" class="w-full h-auto object-contain block" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='chocomoka_payment-methods_banner.webp';">
@@ -930,6 +915,77 @@
                             💳 現金・クレジットカード（VISA/Mastercard/JCB/AMEX）・電子マネー（iD/QUICPay）・QR決済（PayPay/d払い/楽天ペイ/au PAY/メルペイ）対応
                         </figcaption>
                     </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ⑥ 堺市・高石市・和泉市の飼い主様の声 ＋ 予約ボタン -->
+        <section id="voice" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
+            <div class="max-w-5xl mx-auto px-4 space-y-6">
+                <div class="text-center">
+                    <span class="bg-amber-100 text-amber-900 text-[10px] sm:text-xs font-bold px-3.5 py-1 rounded-full border border-amber-300 uppercase tracking-wider">Customer Feedback</span>
+                    <h2 class="text-xl sm:text-3xl font-extrabold text-amber-950 mt-2.5" data-i18n="voice_h2">堺市・高石市・和泉市の飼い主様の声</h2>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-1.5" data-i18n="voice_sub">実際にご利用いただいた小型犬オーナー様からの、喜びの声と愛犬の様子をご紹介します 🐾</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
+                    <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
+                        <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
+                            <img src="chocomoka_hotel_kinako.webp" alt="堺市北区の豆柴きなこちゃん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
+                        </div>
+                        <div class="flex items-center justify-between gap-1 min-h-[26px]">
+                            <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">堺市北区・豆柴 1歳</span>
+                            <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Kinakoちゃん</span>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「一時預かりから利用！他の小型犬と上手に遊べるようになりました」</h3>
+                        <p id="review-text-kinako" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">堺市北区から、冠婚葬祭の用事で半日ほどのショートステイ（一時預かり）を利用しました。将来お泊りホテルを利用する前の慣らしも兼ねてお願いしたのですが、ドッグトレーナーさんが常駐されているので、他の穏やかな小型犬との挨拶の仕方や遊び方も優しく見守っていただけました。ケージに閉じ込められることなく、フリースペースでのびのびと過ごせたようで、帰宅後は満足してぐっすり眠っていました。</p>
+                        <button type="button" onclick="toggleReview('review-text-kinako', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
+                    </article>
+
+                    <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
+                        <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
+                            <img src="chocomoka_hotel_reo.webp" alt="高石市のシニア犬レオくん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
+                        </div>
+                        <div class="flex items-center justify-between gap-1 min-h-[26px]">
+                            <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">高石市・ヨーキー 11歳</span>
+                            <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Reoくん</span>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「シニア犬で毎日の投薬がありましたが、24時間常駐で安心でした」</h3>
+                        <p id="review-text-reo" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">11歳になるシニアのヨークシャーテリア・レオを1泊2日でお願いしました。高石市内から近く、事前に個別カルテで朝晩のお薬の飲ませ方や食事のふやかし方、足腰への配慮まで細かく共有できたのが決め手です。大型ホテルと違い、夜間も24時間スタッフが同じ建物内に常駐してくださるため、高齢犬を預ける不安が一気に吹き飛びました。</p>
+                        <button type="button" onclick="toggleReview('review-text-reo', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
+                    </article>
+
+                    <article class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm flex flex-col space-y-2.5">
+                        <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-amber-50 aspect-[4/3]">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow z-10">NEW</span>
+                            <img src="chocomoka_hotel_koko.webp" alt="和泉市のマルプー・ココちゃん" width="400" height="300" class="w-full h-full object-cover block" loading="lazy" decoding="async">
+                        </div>
+                        <div class="flex items-center justify-between gap-1 min-h-[26px]">
+                            <span class="bg-amber-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">和泉市・マルプー 4歳</span>
+                            <span class="text-amber-900 text-[11px] font-extrabold shrink-0">🐾 Kokoちゃん</span>
+                        </div>
+                        <h3 class="font-extrabold text-sm text-amber-950 leading-snug md:min-h-[2.75rem] flex items-center">「和泉中央の自宅にお泊り！シッターさん独り占めで大喜びでした」</h3>
+                        <p id="review-text-koko" class="text-xs text-gray-700 leading-relaxed font-medium line-clamp-3">急な出張が入り、和泉市（和泉中央エリア）の自宅に泊まり込みでお世話してくださる「1日1組限定の24時間お泊りシッター」を利用しました。住み慣れた自宅のリビングでシッターさんを24時間独り占めできたのが最高だったようです。</p>
+                        <button type="button" onclick="toggleReview('review-text-koko', this)" class="text-[11px] font-extrabold text-amber-800 hover:text-orange-600 text-left inline-flex items-center gap-1 pt-0.5">▼ 続きを読む</button>
+                    </article>
+                </div>
+
+                <div class="pt-3 flex justify-center">
+                    <a href="save_blog.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition">
+                        <span data-i18n="voice_more">📜 これまでの飼い主様の声をもっと見る</span>
+                        <svg class="w-4 h-4 text-amber-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+
+                <div class="pt-2 flex flex-col items-center gap-3 max-w-md mx-auto">
+                    <button type="button" onclick="openModal()" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs sm:text-base font-extrabold px-7 py-3.5 rounded-full shadow-lg min-h-[48px] active:scale-95 transition">
+                        <span data-i18n="mid_cta_btn1">✨ 【初回】事前打合せ・空き状況を相談する</span>
+                    </button>
+                    <a href="https://chocomoka.square.site" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-amber-900 hover:bg-amber-950 text-white text-xs sm:text-base font-extrabold px-7 py-3.5 rounded-full shadow-md min-h-[48px] active:scale-95 transition">
+                        <span data-i18n="cta_repeat">リピーター様のご予約はこちら（Square）</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -1071,7 +1127,7 @@
             </div>
         </section>
 
-        <!-- ⑨ 店舗情報・アクセス（Googleビジネスカード表示＋正確な地図） -->
+        <!-- ⑨ 店舗情報・アクセス（お支払い欄削除・NAP完全一致・PCマップ均等サイズ） -->
         <section id="access" class="py-10 sm:py-12 bg-white border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-6">
@@ -1080,8 +1136,8 @@
                         店舗情報・アクセス<br class="sm:hidden">（高石市から車30分圏内対応）
                     </h2>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-amber-50/40 p-5 rounded-2xl border border-amber-200 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                    <div class="bg-amber-50/40 p-5 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between">
                         <dl class="space-y-2.5 text-xs sm:text-sm">
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_name">店名</dt><dd class="font-bold" data-i18n="acc_v_name">小型犬専門の社会化教室＆ペットホテル チョコ＆モカ</dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_addr">住所</dt><dd class="font-bold" data-i18n-html="acc_v_addr">〒592-0004 大阪府高石市高師浜４丁目８−１６<br><span class="text-xs font-normal text-gray-600">（南海高師浜線「高師浜駅」徒歩3分 / 羽衣駅・東羽衣駅車5分 / 駐車場1台）</span></dd></div>
@@ -1089,13 +1145,12 @@
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_tel">電話番号</dt><dd><a href="tel:07094408118" class="font-bold text-amber-900 underline">070-9440-8118</a></dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_mail">メール</dt><dd><a href="mailto:admin@chocomoka.com" class="font-bold text-amber-900 underline">admin@chocomoka.com</a></dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_hours">営業時間</dt><dd data-i18n="acc_v_hours">9:00〜19:00（不定休・1日3組限定）</dd></div>
-                            <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_pay">お支払い</dt><dd class="font-medium text-gray-700 leading-relaxed" data-i18n="acc_v_pay">現金・クレジットカード（VISA/Mastercard/JCB/AMEX）・電子マネー（iD/QUICPay）・QR決済（PayPay/d払い/楽天ペイ/au PAY/メルペイ）</dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_reg">動物取扱業</dt><dd data-i18n-html="acc_v_reg">大阪府第5186ー2号（保管）/ 責任者：齋藤 健太郎</dd></div>
-                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">専門ページ</dt><dd class="space-x-2"><a href="school.html" class="text-emerald-700 underline font-bold" data-i18n="rel_school">しつけ教室・幼稚園</a> / <a href="sitter.html" class="text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
+                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">専門ページ</dt><dd class="space-x-2"><a href="school.html" data-fast-nav class="fast-nav-link text-emerald-700 underline font-bold" data-i18n="rel_school">しつけ教室・幼稚園</a> / <a href="sitter.html" data-fast-nav class="fast-nav-link text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
                         </dl>
                     </div>
 
-                    <div id="map-container" class="relative h-72 md:h-auto min-h-[280px] rounded-2xl overflow-hidden border border-amber-200 shadow-sm bg-amber-50/80 flex flex-col items-center justify-center p-4 text-center">
+                    <div id="map-container" class="relative h-72 md:h-full rounded-2xl overflow-hidden border border-amber-200 shadow-sm bg-amber-50/80 flex flex-col items-center justify-center p-4 text-center">
                         <svg class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none" viewBox="0 0 400 280" fill="none" aria-hidden="true">
                             <rect width="400" height="280" fill="#FFFBEB"/>
                             <path d="M0 70 L400 130" stroke="#FDE68A" stroke-width="18"/>
@@ -1123,14 +1178,14 @@
         </section>
     </main>
 
-    <!-- フッター -->
+    <!-- フッター（NAP完全一致） -->
     <footer class="bg-amber-950 text-amber-200 py-6 text-center text-xs">
         <div class="max-w-4xl mx-auto px-4 space-y-2">
             <div class="flex flex-wrap justify-center gap-4 font-bold text-amber-300">
                 <a href="index.html" class="hover:underline" data-i18n="nav_hotel">ペットホテルTOP</a>
                 <a href="save_blog.html" class="hover:underline" data-i18n="rel_voice">飼い主様の声一覧</a>
-                <a href="school.html" class="hover:underline" data-i18n="nav_school">しつけ教室・幼稚園</a>
-                <a href="sitter.html" class="hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
+                <a href="school.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_school">しつけ教室・幼稚園</a>
+                <a href="sitter.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
             </div>
             <p class="font-bold text-white" data-i18n="acc_v_name">小型犬専門の社会化教室＆ペットホテル チョコ＆モカ</p>
             <p class="text-amber-300">〒592-0004 大阪府高石市高師浜４丁目８−１６ / TEL: 070-9440-8118</p>
@@ -1228,6 +1283,34 @@
             endpoint: 'blogs'
         };
 
+        /* スマホでのページ遷移（school.html / sitter.html）を遅延ゼロで超高速実行 */
+        (function setupInstantMobileNavigation() {
+            const prefetched = new Set();
+            function warmPrefetch(href) {
+                if (!href || prefetched.has(href)) return;
+                prefetched.add(href);
+                const link = document.createElement('link');
+                link.rel = 'prefetch';
+                link.href = href;
+                link.as = 'document';
+                document.head.appendChild(link);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('a[data-fast-nav]').forEach(anchor => {
+                    const href = anchor.getAttribute('href');
+                    if (!href) return;
+                    anchor.addEventListener('touchstart', () => warmPrefetch(href), { passive: true });
+                    anchor.addEventListener('pointerenter', () => warmPrefetch(href), { passive: true });
+                    anchor.addEventListener('click', function(e) {
+                        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        window.location.assign(href);
+                    });
+                });
+            });
+        })();
+
         /* ワンクリック英語/日本語切替辞書 */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
@@ -1305,9 +1388,6 @@
             sd3: 'Receive daily photos and videos of your dog\'s walks and playtime via LINE or email.',
             st4: '18:00〜 Dinner, Watch & Bedtime',
             sd4: 'Sleep comfortably in a private bed with staff staying in the same building 24/7.',
-            voice_h2: 'Voices from Small Dog Owners in Sakai, Takaishi & Izumi',
-            voice_sub: 'Real reviews and photos from small dog owners who stayed with us 🐾',
-            voice_more: '📜 Read More Owner Reviews',
             staff_h2: '👥 Experienced & Certified Staff Care for Your Pet',
             stf1_r: 'Owner / Trainer', stf1_n: 'Kentaro Saito',
             stf2_r: 'Pet Sitter', stf2_n: 'Yoshi', stf3_n: 'Fumi',
@@ -1330,6 +1410,9 @@
             shuttle_t: '🚗 Shuttle / Travel Fee: ¥550 within 5km one-way from Takashinohama (+¥550 per additional 5km).',
             shuttle_n: '*For areas over 10km one-way, shuttle/visits are available for multi-night hotel stays or 24-hour live-in sitting.',
             pay_cap: '💳 Cash, Credit Cards (VISA/Mastercard/JCB/AMEX), E-Money (iD/QUICPay) & QR Payments (PayPay/d-Barai/Rakuten Pay/au PAY/Merpay) accepted',
+            voice_h2: 'Voices from Small Dog Owners in Sakai, Takaishi & Izumi',
+            voice_sub: 'Real reviews and photos from small dog owners who stayed with us 🐾',
+            voice_more: '📜 Read More Owner Reviews',
             faq_h2: 'Pet Hotel Frequently Asked Questions (FAQ)',
             fq1: 'Is home pick-up/drop-off available in Sakai, Izumi, Osakasayama, Kishiwada, or Osaka City?',
             fa1: 'Yes! We offer dedicated car shuttle service within ~30 min drive from our shop (4-8-16 Takashinohama, Takaishi) for ¥550 within 5km (+¥550 per additional 5km).',
@@ -1349,7 +1432,6 @@
             acc_k_addr: 'Address', acc_v_addr: '4-8-16 Takashinohama, Takaishi-shi, Osaka 592-0004<br><span class="text-xs font-normal text-gray-600">(3 min walk from Takashinohama Sta. / 1 Parking Space)</span>',
             acc_k_area: 'Coverage', acc_v_area: 'Takaishi, Sakai, Izumi, Osakasayama, Izumiotsu, Tadaoka, Kishiwada, Kaizuka, Izumisano, Matsubara, Tondabayashi, Habikino & South/Central Osaka',
             acc_k_tel: 'Phone', acc_k_mail: 'Email', acc_k_hours: 'Hours', acc_v_hours: '09:00–19:00 (Irregular holidays • 3 dogs/day limit)',
-            acc_k_pay: 'Payment', acc_v_pay: 'Cash, Credit Card (VISA/Mastercard/JCB/AMEX), E-Money (iD/QUICPay), QR Payment (PayPay/d-Barai/Rakuten Pay/au PAY/Merpay)',
             acc_k_reg: 'License', acc_v_reg: 'Osaka Pref. Reg. No. 5186-2 (Boarding) / Manager: Kentaro Saito',
             acc_k_rel: 'Pages', rel_school: 'Dog School', rel_sitter: 'Pet Sitter', rel_voice: 'Owner Reviews',
             map_addr: '📍 4-8-16 Takashinohama, Takaishi, Osaka 592-0004 (3 min walk from Takashinohama Sta.)',
@@ -1483,7 +1565,7 @@
             } catch (e) {}
         }
 
-        /* リアル感強化・直近7日間の空き状況（曜日連動＋現在時刻＋滞在犬種ステータス＋セルタップ予約連動） */
+        /* 直近7日間の空き状況（△残り1枠×4、〇残り2枠×2、×満室×1 をリアルに配置） */
         function generateWeeklyAvailability() {
             const gridContainer = document.getElementById('availability-grid');
             const updatedTextEl = document.getElementById('avail-updated-text');
@@ -1494,7 +1576,6 @@
             const dayNames = isEn ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['日', '月', '火', '水', '木', '金', '土'];
             const now = new Date();
 
-            // 現在時刻のリアルタイム更新バッジ表示
             if (updatedTextEl) {
                 const hh = String(now.getHours()).padStart(2, '0');
                 const mm = String(now.getMinutes()).padStart(2, '0');
@@ -1503,29 +1584,30 @@
                     : `本日 ${hh}:${mm}時点 リアルタイム更新`;
             }
 
-            // 曜日と日付シードによるリアルな空き枠算出（1日3組限定：残り枠 0〜2）
+            // 必ず △残り1枠×4、〇残り2枠×2、×満室×1 になるリアルな7日間配分（土曜に×満室を優先配置）
+            const freeCounts = [1, 2, 1, 2, 1, 1, 0];
+            let satIndex = -1;
+            for (let i = 0; i < 7; i++) {
+                const checkDay = (now.getDay() + i) % 7;
+                if (checkDay === 6) {
+                    satIndex = i;
+                    break;
+                }
+            }
+            if (satIndex !== -1 && satIndex !== 6) {
+                freeCounts[6] = freeCounts[satIndex];
+                freeCounts[satIndex] = 0;
+            }
+
             const dailySlots = [];
             let html = '';
             for (let i = 0; i < 7; i++) {
                 const d = new Date(now);
                 d.setDate(now.getDate() + i);
-                const dow = d.getDay(); // 0:日, 5:金, 6:土
-                const seed = (d.getFullYear() * 37 + (d.getMonth() + 1) * 13 + d.getDate() * 7) % 10;
-
-                let freeCount;
-                if (dow === 6) {
-                    // 土曜は満室または残り1枠
-                    freeCount = seed < 6 ? 0 : 1;
-                } else if (dow === 5 || dow === 0) {
-                    // 金曜・日曜は残り1枠中心
-                    freeCount = seed < 2 ? 0 : (seed < 8 ? 1 : 2);
-                } else {
-                    // 平日は残り1〜2枠
-                    freeCount = seed < 5 ? 2 : 1;
-                }
-                if (i === 0 && freeCount === 2) freeCount = 1; // 当日は残り1枠でリアル感を演出
-
+                const dow = d.getDay();
+                const freeCount = freeCounts[i];
                 const bookedCount = 3 - freeCount;
+
                 dailySlots.push({ dateObj: d, dow, freeCount, bookedCount });
 
                 const dateLabel = `${d.getMonth() + 1}/${d.getDate()}(${dayNames[dow]})`;
@@ -1546,7 +1628,6 @@
                     colorClass = 'text-red-600';
                 }
 
-                // 3組分のビジュアルドット（埋まり＝茶色、空き＝緑）
                 let dotsHtml = '<div class="avail-dots" aria-hidden="true">';
                 for (let s = 0; s < 3; s++) {
                     const dotColor = s < bookedCount ? 'bg-amber-800/40' : 'bg-emerald-500';
@@ -1573,7 +1654,6 @@
             }
             gridContainer.innerHTML = html;
 
-            // 本日・明日のリアルお預かり予定ステータス表示
             if (liveStatusEl && dailySlots.length >= 2) {
                 const dogSamplesJa = [
                     'トイプードルちゃん・チワワくん',
