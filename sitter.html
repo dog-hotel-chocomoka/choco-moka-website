@@ -2,7 +2,7 @@
 <html lang="ja" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="theme-color" content="#1E3A8A">
     <meta name="format-detection" content="telephone=no">
     <meta name="geo.region" content="JP-27">
@@ -37,7 +37,7 @@
     <meta name="twitter:description" content="高石市から車30分圏内のご自宅へ有資格シッターが訪問！ごはん・トイレ掃除・遊び・お散歩代行（¥1,650〜）まで丁寧に対応。">
     <meta name="twitter:image" content="https://chocomoka.com/chocomoka_petsitter_banner.webp">
 
-    <!-- LCP最速読み込み＆Googleマップ事前接続 -->
+    <!-- LCP最速読み込み＆外部ドメイン事前接続 -->
     <link rel="preload" as="image" href="chocomoka_petsitter_banner.webp" fetchpriority="high">
     <link rel="preload" as="image" href="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,10 +46,11 @@
     <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://chocomoka.microcms.io">
+    <link rel="dns-prefetch" href="https://line.me">
 
     <link rel="stylesheet" href="style.min.css">
 
-    <!-- Core Web Vitals（LCP / INP / CLS）徹底最適化 ＆ 高速ナビ・FAQ折りたたみ・マップ均等サイズCSS -->
+    <!-- Core Web Vitals（LCP / INP / CLS）徹底最適化 ＆ 高速ナビ・FAQ折りたたみ・マップ均等サイズ・追随ボトムバーCSS -->
     <style>
       *, *::before, *::after { box-sizing: border-box; }
       html, body {
@@ -60,6 +61,11 @@
         padding-left: 0;
         padding-right: 0;
       }
+      body {
+        text-rendering: optimizeSpeed;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+      }
       .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
       .aspect-4-3 { aspect-ratio: 4 / 3; }
       button, a, label, input, summary {
@@ -67,7 +73,6 @@
         -webkit-tap-highlight-color: transparent;
       }
       img, svg, iframe { max-width: 100%; height: auto; }
-      body { text-rendering: optimizeSpeed; -webkit-font-smoothing: antialiased; }
 
       /* スマホナビゲーションの超高速レスポンス＆タップフィードバック */
       .fast-nav-link {
@@ -194,6 +199,17 @@
         overscroll-behavior: contain;
         padding: 16px 20px;
       }
+
+      .sticky-bottom-bar {
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      }
+      .btn-line-official {
+        background-color: #06C755;
+        color: #ffffff;
+      }
+      .btn-line-official:hover {
+        background-color: #05b34c;
+      }
     </style>
 
     <!-- 非同期Webフォント読み込み -->
@@ -297,6 +313,7 @@
             {"@type": "City", "name": "羽曳野市"}
           ],
           "sameAs": [
+            "https://line.me/R/ti/p/%40749cjbxe",
             "https://www.instagram.com/pet_hotel_osaka_sakai_izumi/",
             "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%9E%8B%E7%8A%AC%E5%B0%82%E9%96%80%E3%81%AE%E7%A4%BE%E4%BC%9A%E5%8C%96%E6%95%99%E5%AE%A4%EF%BC%86%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%81%E3%83%A7%E3%82%B3%EF%BC%86%E3%83%A2%E3%82%AB+%E3%80%92592-0004+%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%AB%98%E7%9F%B3%E5%B8%82%E9%AB%98%E5%B8%AB%E6%B5%9C%EF%BC%94%E4%B8%81%E7%9B%AE%EF%BC%98%E2%88%92%EF%BC%91%EF%BC%96"
           ]
@@ -330,7 +347,7 @@
           "url": "https://chocomoka.com/sitter.html",
           "name": "【高石市・堺市・和泉市】小型犬専門の出張ペットシッター・お散歩代行 チョコ＆モカ",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-11-29",
+          "dateModified": "2026-12-07",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "mainEntity": {"@id": "https://chocomoka.com/sitter.html#service"},
           "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#sitter-price", "#area-faq"]},
@@ -389,7 +406,7 @@
     }
     </script>
 </head>
-<body class="antialiased leading-relaxed pb-24">
+<body class="antialiased leading-relaxed">
 
     <!-- 共通ヘッダー（超高速ページ遷移・NAP統一） -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-sm">
@@ -749,7 +766,7 @@
             </div>
         </section>
 
-        <!-- ⑥ FAQ（折りたたみアコーディオン仕様・重複Sitter Areaブロック削除済み） -->
+        <!-- ⑥ FAQ（折りたたみアコーディオン仕様） -->
         <section id="area-faq" class="cv-auto py-10 sm:py-16 bg-blue-50/30 border-b border-blue-100">
             <div class="max-w-5xl mx-auto px-4">
                 <h2 class="text-lg sm:text-2xl font-extrabold text-blue-950 text-center mb-6 leading-snug" data-i18n-html="faq_h2">
@@ -831,7 +848,7 @@
             </div>
         </section>
 
-        <!-- ⑦ 店舗情報・アクセス（NAP完全一致・お支払い欄削除・PCマップ均等サイズ） -->
+        <!-- ⑦ 店舗情報・アクセス（NAP完全一致・PCマップ均等サイズ） -->
         <section id="access" class="py-10 sm:py-12 bg-white border-b border-blue-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-6">
@@ -849,7 +866,13 @@
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_tel">電話番号</dt><dd><a href="tel:07094408118" class="font-bold text-amber-900 underline">070-9440-8118</a></dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_mail">メール</dt><dd><a href="mailto:admin@chocomoka.com" class="font-bold text-amber-900 underline">admin@chocomoka.com</a></dd></div>
                             <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_hours">営業時間</dt><dd data-i18n="acc_v_hours">9:00〜19:00（不定休・1日3組限定）</dd></div>
-                            <div class="flex border-b border-amber-100 pb-2"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_reg">動物取扱業</dt><dd data-i18n-html="acc_v_reg">大阪府第5186ー2号（保管）/ 責任者：齋藤 健太郎</dd></div>
+                            <div class="flex border-b border-amber-100 pb-2">
+                                <dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_reg">動物取扱業</dt>
+                                <dd data-i18n-html="acc_v_reg" class="leading-relaxed">
+                                    大阪府第5186ー2号（保管） / 登録年月日：令和8年4月7日 / 有効期間の末日：令和13年4月6日<br>
+                                    <span class="font-bold text-blue-950">動物取扱責任者：齋藤 健太郎</span>
+                                </dd>
+                            </div>
                             <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">関連ページ</dt><dd class="space-x-2"><a href="index.html" data-fast-nav class="fast-nav-link text-amber-800 underline font-bold" data-i18n="rel_hotel">ペットホテルTOP</a> / <a href="school.html" data-fast-nav class="fast-nav-link text-emerald-700 underline font-bold" data-i18n="rel_school">しつけ教室・幼稚園</a></dd></div>
                         </dl>
                     </div>
@@ -897,12 +920,32 @@
         </div>
     </footer>
 
-    <!-- 追随ボトムバー -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-blue-200 p-2 shadow-2xl">
-        <div class="max-w-4xl mx-auto flex justify-center items-center gap-2">
-            <a href="https://www.instagram.com/pet_hotel_osaka_sakai_izumi/" target="_blank" rel="noopener noreferrer" class="flex-1 bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500 text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition">Instagram</a>
-            <button type="button" onclick="openModal()" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition"><span data-i18n="bar_first">✨ 【初回】予約</span></button>
-            <a href="https://chocomoka.square.site" target="_blank" rel="noopener noreferrer" class="flex-1 bg-amber-900 text-white font-extrabold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition"><span data-i18n="bar_repeat">リピーター</span></a>
+    <!-- 追随ボトムバー（LINE公式アカウント @749cjbxe 統合・4ボタン均等配置） -->
+    <div class="sticky-bottom-bar fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-blue-200 px-2 pt-2 shadow-2xl">
+        <div class="max-w-4xl mx-auto flex justify-center items-center gap-1.5 sm:gap-2">
+            <!-- ① LINE相談ボタン（@749cjbxe） -->
+            <a href="https://line.me/R/ti/p/%40749cjbxe" target="_blank" rel="noopener noreferrer" aria-label="LINE公式アカウント（@749cjbxe）で相談する" class="btn-line-official flex-1 font-extrabold py-2.5 px-1 rounded-xl text-[10px] sm:text-xs flex items-center justify-center gap-1 min-h-[44px] shadow-sm active:scale-95 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+                <span data-i18n="bar_line">LINE相談</span>
+            </a>
+
+            <!-- ② Instagram -->
+            <a href="https://www.instagram.com/pet_hotel_osaka_sakai_izumi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram公式アカウントを見る" class="flex-1 bg-gradient-to-r from-purple-600 via-pink-500 to-amber-500 text-white font-extrabold py-2.5 px-1 rounded-xl text-[10px] sm:text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>Instagram</span>
+            </a>
+
+            <!-- ③ 【初回】予約 -->
+            <button type="button" onclick="openModal()" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold py-2.5 px-1 rounded-xl text-[10px] sm:text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                <span data-i18n="bar_first">【初回】予約</span>
+            </button>
+
+            <!-- ④ リピーター -->
+            <a href="https://chocomoka.square.site" target="_blank" rel="noopener noreferrer" class="flex-1 bg-amber-900 text-white font-extrabold py-2.5 px-1 rounded-xl text-[10px] sm:text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                <span data-i18n="bar_repeat">リピーター</span>
+            </a>
         </div>
     </div>
 
@@ -1003,7 +1046,7 @@
             });
         })();
 
-        /* ワンクリック英語/日本語切替辞書 */
+        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業法定表記対応済み） */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
             header_brand: 'CHOCO & MOCA',
@@ -1062,12 +1105,12 @@
             acc_k_addr: 'Address', acc_v_addr: '4-8-16 Takashinohama, Takaishi-shi, Osaka 592-0004<br><span class="text-xs font-normal text-gray-600">(3 min walk from Takashinohama Sta. / 1 Parking Space)</span>',
             acc_k_area: 'Coverage', acc_v_area: 'Takaishi, Sakai, Izumi, Osakasayama, Izumiotsu, Tadaoka, Kishiwada, Kaizuka, Izumisano, Matsubara, Tondabayashi, Habikino & South/Central Osaka',
             acc_k_tel: 'Phone', acc_k_mail: 'Email', acc_k_hours: 'Hours', acc_v_hours: '09:00–19:00 (Irregular holidays • 3 dogs/day limit)',
-            acc_k_reg: 'License', acc_v_reg: 'Osaka Pref. Reg. No. 5186-2 (Boarding) / Manager: Kentaro Saito',
+            acc_k_reg: 'License', acc_v_reg: 'Osaka Pref. Reg. No. 5186-2 (Boarding) / Reg. Date: Apr 7, 2026 / Expiration: Apr 6, 2031<br><span class="font-bold text-blue-950">Animal Handling Manager: Kentaro Saito</span>',
             acc_k_rel: 'Pages', rel_hotel: 'Pet Hotel TOP', rel_school: 'Dog School', rel_voice: 'Owner Reviews',
             map_addr: '📍 4-8-16 Takashinohama, Takaishi, Osaka 592-0004 (3 min walk from Takashinohama Sta.)',
             map_btn: '🗺️ Show Interactive Map Here',
             map_app_btn: '🧭 Open in Google Maps App ↗',
-            bar_first: '1st Booking', bar_repeat: 'Returning',
+            bar_line: 'LINE Chat', bar_first: '1st Booking', bar_repeat: 'Returning',
             modal_title: 'Book Initial Pet Sitter Consultation',
             modal_desc: 'For safe care and key handover procedures, we conduct an in-home initial consultation (individual chart fee ¥2,200 tax incl.) before your first sitting.',
             modal_agree: 'I agree to the Terms of Service (ID check, vaccination certificate & initial meeting).',
@@ -1214,7 +1257,6 @@
             }
         }
 
-        /* ▶ タップして利用規約（PDF全文）を確認する をクリックした瞬間に ☐✓ を自動で入れる */
         function handleTermsTriggerClick() {
             const cb = document.getElementById('agreeCheckbox');
             if (cb && cb.checked) {
