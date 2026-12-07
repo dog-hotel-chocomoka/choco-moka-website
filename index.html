@@ -1152,7 +1152,7 @@
             </div>
         </section>
 
-        <!-- ⑨ 店舗情報・アクセス（NAP完全一致・PCマップ均等サイズ） -->
+        <!-- ⑨ 店舗情報・アクセス（NAP完全一致・スマホ＆PC共通4行揃い表示・PCマップ均等サイズ） -->
         <section id="access" class="py-10 sm:py-12 bg-white border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center mb-6">
@@ -1173,8 +1173,10 @@
                             <div class="flex border-b border-amber-100 pb-2">
                                 <dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_reg">動物取扱業</dt>
                                 <dd data-i18n-html="acc_v_reg" class="leading-relaxed">
-                                    大阪府第5186ー2号（保管） / 登録年月日：令和8年4月7日 / 有効期間の末日：令和13年4月6日<br>
-                                    <span class="font-bold text-amber-950">動物取扱責任者：齋藤 健太郎</span>
+                                    <span class="block">大阪府第5186ー2号（保管）</span>
+                                    <span class="block"><span class="inline-block w-[7.5em]">登録年月日</span>：令和8年4月7日</span>
+                                    <span class="block"><span class="inline-block w-[7.5em]">有効期間の末日</span>：令和13年4月6日</span>
+                                    <span class="block font-bold text-amber-950"><span class="inline-block w-[7.5em]">動物取扱責任者</span>：齋藤 健太郎</span>
                                 </dd>
                             </div>
                             <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">専門ページ</dt><dd class="space-x-2"><a href="school.html" data-fast-nav class="fast-nav-link text-emerald-700 underline font-bold" data-i18n="rel_school">しつけ教室・幼稚園</a> / <a href="sitter.html" data-fast-nav class="fast-nav-link text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
@@ -1353,7 +1355,7 @@
             });
         })();
 
-        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業法定表記対応済み） */
+        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業4行表示対応済み） */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
             header_brand: 'CHOCO & MOCA',
@@ -1474,7 +1476,7 @@
             acc_k_addr: 'Address', acc_v_addr: '4-8-16 Takashinohama, Takaishi-shi, Osaka 592-0004<br><span class="text-xs font-normal text-gray-600">(3 min walk from Takashinohama Sta. / 1 Parking Space)</span>',
             acc_k_area: 'Coverage', acc_v_area: 'Takaishi, Sakai, Izumi, Osakasayama, Izumiotsu, Tadaoka, Kishiwada, Kaizuka, Izumisano, Matsubara, Tondabayashi, Habikino & South/Central Osaka',
             acc_k_tel: 'Phone', acc_k_mail: 'Email', acc_k_hours: 'Hours', acc_v_hours: '09:00–19:00 (Irregular holidays • 3 dogs/day limit)',
-            acc_k_reg: 'License', acc_v_reg: 'Osaka Pref. Reg. No. 5186-2 (Boarding) / Reg. Date: Apr 7, 2026 / Expiration: Apr 6, 2031<br><span class="font-bold text-amber-950">Animal Handling Manager: Kentaro Saito</span>',
+            acc_k_reg: 'License', acc_v_reg: '<span class="block">Osaka Pref. Reg. No. 5186-2 (Boarding)</span><span class="block">Reg. Date: Apr 7, 2026</span><span class="block">Expiration: Apr 6, 2031</span><span class="block font-bold text-amber-950">Manager: Kentaro Saito</span>',
             acc_k_rel: 'Pages', rel_school: 'Dog School', rel_sitter: 'Pet Sitter', rel_voice: 'Owner Reviews',
             map_addr: '📍 4-8-16 Takashinohama, Takaishi, Osaka 592-0004 (3 min walk from Takashinohama Sta.)',
             map_btn: '🗺️ Show Interactive Map Here',
