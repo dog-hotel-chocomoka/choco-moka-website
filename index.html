@@ -50,6 +50,18 @@
     <link rel="dns-prefetch" href="https://chocomoka.microcms.io">
     <link rel="dns-prefetch" href="https://line.me">
 
+    <!-- 言語状態の即時判定（ページ遷移時の英語引き継ぎ遅延ゼロ化） -->
+    <script>
+      (function() {
+        try {
+          var p = new URLSearchParams(window.location.search);
+          if (p.get('lang') === 'en' || localStorage.getItem('chocomoka_lang') === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- 静的ビルド済み軽量CSS -->
     <link rel="stylesheet" href="style.min.css">
 
@@ -429,7 +441,7 @@
           "url": "https://chocomoka.com/",
           "name": "【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-07",
+          "dateModified": "2026-12-08",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "speakable": {
             "@type": "SpeakableSpecification",
@@ -490,7 +502,7 @@
     <!-- 共通ヘッダー（ワンクリック英語切替ボタン搭載・超高速ページ遷移対応） -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex justify-between items-center gap-1.5 sm:gap-2">
-            <a href="index.html" class="flex items-center space-x-2 shrink-0 group text-left py-1">
+            <a href="index.html" data-fast-nav class="fast-nav-link flex items-center space-x-2 shrink-0 group text-left py-1">
                 <img src="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp" alt="堺市・高石市・和泉市・大阪狭山市・岸和田市の小型犬専門の社会化教室＆ペットホテル チョコ＆モカ ロゴ" width="48" height="48" class="h-10 sm:h-12 w-auto object-contain" fetchpriority="high" decoding="sync" onerror="this.onerror=null; this.src='logo.jpg';">
                 <div class="min-w-0">
                     <p class="text-[9px] sm:text-xs font-bold text-amber-900 leading-none mb-0.5 truncate" data-i18n="header_sub">小型犬専門の社会化教室＆ペットホテル</p>
@@ -499,7 +511,7 @@
             </a>
             
             <nav aria-label="メインナビゲーション" class="hidden md:flex flex-1 justify-center items-center space-x-2 text-xs font-bold">
-                <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 ring-2 ring-amber-400 min-h-[40px]">
+                <a href="index.html" data-fast-nav aria-current="page" class="fast-nav-link bg-amber-800 text-white px-4 py-2 rounded-full shadow-sm flex items-center gap-1.5 ring-2 ring-amber-400 min-h-[40px]">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></svg>
                     <span data-i18n="nav_hotel">ペットホテル（TOP）</span>
                 </a>
@@ -527,7 +539,7 @@
 
         <!-- スマホ専用超高速切り替えナビゲーション（タップ遅延ゼロ化・即座にページ遷移） -->
         <nav aria-label="モバイルナビゲーション" class="md:hidden bg-amber-50/95 border-t border-amber-200 px-2 py-1.5 flex justify-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
-            <a href="index.html" aria-current="page" class="bg-amber-800 text-white px-3 py-1.5 rounded-full shrink-0 shadow-sm inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
+            <a href="index.html" data-fast-nav aria-current="page" class="fast-nav-link bg-amber-800 text-white px-3 py-1.5 rounded-full shrink-0 shadow-sm inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_hotel">🏨 ペットホテル</a>
             <a href="school.html" data-fast-nav class="fast-nav-link bg-white active:bg-emerald-100 text-emerald-950 border border-emerald-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_school">🏫 しつけ教室・幼稚園</a>
             <a href="sitter.html" data-fast-nav class="fast-nav-link bg-white active:bg-blue-100 text-blue-950 border border-blue-300 px-3 py-1.5 rounded-full shrink-0 inline-flex items-center justify-center min-h-[36px]" data-i18n="m_nav_sitter">🐾 ペットシッター</a>
         </nav>
@@ -578,18 +590,21 @@
                         </p>
                     </div>
 
-                    <div class="space-y-3 text-xs sm:text-base text-gray-800 leading-relaxed text-left sm:text-center font-medium">
-                        <p data-i18n-html="hero_desc1">
-                            <strong>大阪府高石市高師浜</strong>にある「チョコ＆モカ」は、小型犬専門の社会化教室・しつけ教室のオーナー兼トレーナーが運営する<span class="text-gold-bullion">「1日3組限定・完全会員制」のプレミアムペットホテル・しつけ教室・犬の幼稚園</span>です。
+                    <div class="space-y-3.5 text-xs sm:text-base text-gray-800 leading-relaxed text-left sm:text-center font-medium">
+                        <p class="text-sm sm:text-lg" data-i18n-html="hero_desc_sanctuary">
+                            <span class="text-gold-bullion">🗝️ 1日3組限定・完全会員制のプライベート・サンクチュアリ</span>
                         </p>
-                        <p class="font-extrabold text-amber-950" data-i18n="hero_desc2">
-                            小型犬専門で、「1日3組限定の完全会員制」だから安心して最高のサービスを受けられる✨
+                        <p data-i18n-html="hero_desc1">
+                            <strong>大阪府高石市</strong>にある「チョコ＆モカ」は、小型犬専門の社会化教室・幼稚園のオーナー兼トレーナーが手がける、<span class="text-gold-bullion">愛犬の「社会化」と成長を育むプレミアムホテル</span>🌿✨
+                        </p>
+                        <p data-i18n-html="hero_desc2">
+                            <span class="text-gold-bullion">「ただ預かるだけでなく、愛犬が安心して成長できる場所を作りたい」という想いから、あえて「1日3組限定・完全会員制」にこだわりました✨</span>
                         </p>
                         <p data-i18n="hero_desc3">
-                            日中は基本ケージフリーで楽しく遊びながら社会化を育み、夜間も24時間スタッフが常駐して大切にお預かりします。
+                            日中は基本ケージフリーで楽しく遊びながら社会化を育み、夜間も24時間スタッフが常駐して大切にお預かりします🌿
                         </p>
                         <p class="text-sm sm:text-lg" data-i18n-html="hero_desc4">
-                            <span class="text-gold-bullion">1日1組限定の愛犬専属・24時間お泊りシッターも大好評！</span>
+                            <span class="text-gold-bullion">👑1日1組限定の愛犬専属・24時間お泊りシッターも大好評！</span>
                         </p>
                     </div>
 
@@ -628,7 +643,7 @@
                             </span>
                         </div>
 
-                        <!-- 日付別空き状況グリッド（△残り1枠×4、〇残り2枠×2、×満室×1） -->
+                        <!-- 日付別空き状況グリッド -->
                         <div id="availability-grid" class="avail-grid font-bold min-h-[70px]"></div>
 
                         <!-- 本日・明日のリアルお預かり予定ステータス -->
@@ -651,7 +666,6 @@
                         </p>
                     </div>
 
-                    <!-- chocomoka-why-choose-takaishi-sakai-izumi.webp 組み込み -->
                     <figure class="w-full max-w-xl mx-auto rounded-3xl overflow-hidden shadow-xl border-2 border-amber-300 bg-white">
                         <img src="chocomoka-why-choose-takaishi-sakai-izumi.webp"
                              alt="一般的なペットホテルと比べ、チョコ＆モカが圧倒的に選ばれる理由：1日3組限定・日中ケージフリー・24時間スタッフ常駐・徹底した衛生管理・三井住友海上の賠償責任保険加入"
@@ -998,7 +1012,7 @@
                 </div>
 
                 <div class="pt-3 flex justify-center">
-                    <a href="save_blog.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition">
+                    <a href="save_blog.html" data-fast-nav class="fast-nav-link w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition">
                         <span data-i18n="voice_more">📜 これまでの飼い主様の声をもっと見る</span>
                         <svg class="w-4 h-4 text-amber-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
@@ -1115,7 +1129,7 @@
                 </div>
 
                 <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                    <a href="article.html?id=1" class="bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
+                    <a href="article.html?id=1" data-fast-nav class="fast-nav-link bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
                         <div class="relative w-28 sm:w-36 md:w-full h-auto md:h-44 bg-amber-100 shrink-0 overflow-hidden">
                             <span class="hidden md:inline-block absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow z-10">社会化教室・しつけ教室</span>
                             <img src="dog-training-puppy-kindergarten-sakai-takaishi-izumi-chocomoka.webp" alt="生後3ヶ月までに決まる！一生を左右する「パピー期社会化」の秘訣" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" decoding="async">
@@ -1132,7 +1146,7 @@
                         </div>
                     </a>
 
-                    <a href="article.html?id=2" class="bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
+                    <a href="article.html?id=2" data-fast-nav class="fast-nav-link bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
                         <div class="relative w-28 sm:w-36 md:w-full h-auto md:h-44 bg-blue-100 shrink-0 overflow-hidden">
                             <span class="hidden md:inline-block absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow z-10">ペットシッター</span>
                             <img src="heya.jpg" alt="嫌がる愛犬を「歯磨き好き」にするハズバンダリートレーニングとは？" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" decoding="async">
@@ -1215,8 +1229,8 @@
     <footer class="bg-amber-950 text-amber-200 py-6 text-center text-xs">
         <div class="max-w-4xl mx-auto px-4 space-y-2">
             <div class="flex flex-wrap justify-center gap-4 font-bold text-amber-300">
-                <a href="index.html" class="hover:underline" data-i18n="nav_hotel">ペットホテルTOP</a>
-                <a href="save_blog.html" class="hover:underline" data-i18n="rel_voice">飼い主様の声一覧</a>
+                <a href="index.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_hotel">ペットホテルTOP</a>
+                <a href="save_blog.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="rel_voice">飼い主様の声一覧</a>
                 <a href="school.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_school">しつけ教室・幼稚園</a>
                 <a href="sitter.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
             </div>
@@ -1327,35 +1341,68 @@
             endpoint: 'blogs'
         };
 
-        /* スマホでのページ遷移（school.html / sitter.html）を遅延ゼロで超高速実行 */
+        const JP_CACHE = {};
+        let currentLang = 'ja';
+
+        /* 英語状態を維持したまま内部ページ遷移するヘルパー */
+        function buildLocalizedHref(rawHref) {
+            if (!rawHref) return rawHref;
+            if (/^(https?:|tel:|mailto:|#)/i.test(rawHref)) return rawHref;
+            try {
+                const url = new URL(rawHref, window.location.href);
+                if (url.origin !== window.location.origin) return rawHref;
+                if (currentLang === 'en') {
+                    url.searchParams.set('lang', 'en');
+                } else {
+                    url.searchParams.delete('lang');
+                }
+                return url.pathname + url.search + url.hash;
+            } catch (e) {
+                return rawHref;
+            }
+        }
+
+        function syncInternalLinksWithLang() {
+            document.querySelectorAll('a[href]').forEach(anchor => {
+                if (!anchor.dataset.baseHref) {
+                    anchor.dataset.baseHref = anchor.getAttribute('href');
+                }
+                const base = anchor.dataset.baseHref;
+                if (!base || /^(https?:|tel:|mailto:|#)/i.test(base)) return;
+                anchor.setAttribute('href', buildLocalizedHref(base));
+            });
+        }
+
+        /* スマホでのページ遷移（index.html / school.html / sitter.html）を言語維持＆遅延ゼロで超高速実行 */
         (function setupInstantMobileNavigation() {
             const prefetched = new Set();
-            function warmPrefetch(href) {
-                if (!href || prefetched.has(href)) return;
-                prefetched.add(href);
+            function warmPrefetch(rawHref) {
+                const targetHref = buildLocalizedHref(rawHref);
+                if (!targetHref || prefetched.has(targetHref)) return;
+                prefetched.add(targetHref);
                 const link = document.createElement('link');
                 link.rel = 'prefetch';
-                link.href = href;
+                link.href = targetHref;
                 link.as = 'document';
                 document.head.appendChild(link);
             }
 
             document.addEventListener('DOMContentLoaded', function() {
                 document.querySelectorAll('a[data-fast-nav]').forEach(anchor => {
-                    const href = anchor.getAttribute('href');
-                    if (!href) return;
-                    anchor.addEventListener('touchstart', () => warmPrefetch(href), { passive: true });
-                    anchor.addEventListener('pointerenter', () => warmPrefetch(href), { passive: true });
+                    const baseHref = anchor.getAttribute('href');
+                    if (!baseHref) return;
+                    anchor.addEventListener('touchstart', () => warmPrefetch(anchor.dataset.baseHref || baseHref), { passive: true });
+                    anchor.addEventListener('pointerenter', () => warmPrefetch(anchor.dataset.baseHref || baseHref), { passive: true });
                     anchor.addEventListener('click', function(e) {
                         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                         e.preventDefault();
-                        window.location.assign(href);
+                        window.location.assign(buildLocalizedHref(anchor.dataset.baseHref || baseHref));
                     });
                 });
             });
         })();
 
-        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業4行表示対応済み） */
+        /* ワンクリック英語/日本語切替辞書 */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
             header_brand: 'CHOCO & MOCA',
@@ -1374,10 +1421,11 @@
             hero_box1: 'Give your beloved dog the best memories and growth!',
             hero_box2: 'Learn with joy, play freely, and sleep soundly.',
             hero_box3: '<span class="block">CHOCO &amp; MOCA is a premium hotel</span><span class="block">that nurtures your dog\'s "socialization"✨</span>',
-            hero_desc1: 'Located in <strong>Takashinohama, Takaishi-shi, Osaka</strong>, "CHOCO &amp; MOCA" is a <span class="text-gold-bullion">"3 Dogs/Day Limit, Members-Only" Premium Pet Hotel, Dog Training School &amp; Puppy Kindergarten</span> operated by a certified small-dog trainer.',
-            hero_desc2: 'Because we specialize in small dogs with a "3 dogs/day, members-only" system, you receive safe, top-tier care✨',
-            hero_desc3: 'Dogs enjoy cage-free play during the day to nurture socialization, and stay safely under 24/7 staff supervision overnight.',
-            hero_desc4: '<span class="text-gold-bullion">Our 1-Family/Day Exclusive 24-Hour Live-in Pet Sitter is also hugely popular!</span>',
+            hero_desc_sanctuary: '<span class="text-gold-bullion">🗝️ 3 Dogs/Day Limit • Members-Only Private Sanctuary</span>',
+            hero_desc1: 'Located in <strong>Takaishi-shi, Osaka</strong>, "CHOCO &amp; MOCA" is crafted by the owner &amp; trainer of a small-dog socialization school and kindergarten—a <span class="text-gold-bullion">premium hotel nurturing your dog\'s "socialization" and growth</span>🌿✨',
+            hero_desc2: '<span class="text-gold-bullion">Driven by our desire to "create a place where beloved dogs can grow with peace of mind, not just be kept," we intentionally limit our stay to "3 dogs/day, members-only"✨</span>',
+            hero_desc3: 'Dogs enjoy cage-free play during the day to nurture socialization, and stay safely under 24/7 staff supervision overnight🌿',
+            hero_desc4: '<span class="text-gold-bullion">👑Our 1-Family/Day Exclusive 24-Hour Live-in Pet Sitter is also hugely popular!</span>',
             cta_first: 'Book Initial Pet Hotel Consultation',
             cta_repeat: 'Returning Client Booking (Square)',
             cta_jump: 'View Hotel & VIP Stay Pricing ↓',
@@ -1496,9 +1544,6 @@
             pdf_close_btn: 'Close'
         };
 
-        const JP_CACHE = {};
-        let currentLang = 'ja';
-
         function applyLanguage(lang) {
             const isEn = lang === 'en';
             document.documentElement.lang = isEn ? 'en' : 'ja';
@@ -1519,10 +1564,18 @@
             if (btnLabel) btnLabel.textContent = isEn ? '日本語' : 'EN';
 
             currentLang = lang;
+            syncInternalLinksWithLang();
             generateWeeklyAvailability();
             const cb = document.getElementById('agreeCheckbox');
             if (cb) setAgreementState(cb.checked);
-            try { localStorage.setItem('chocomoka_lang', lang); } catch (e) {}
+
+            try {
+                localStorage.setItem('chocomoka_lang', lang);
+                const curUrl = new URL(window.location.href);
+                if (isEn) curUrl.searchParams.set('lang', 'en');
+                else curUrl.searchParams.delete('lang');
+                window.history.replaceState({}, '', curUrl.pathname + curUrl.search + curUrl.hash);
+            } catch (e) {}
         }
 
         function toggleLanguage() {
@@ -1585,10 +1638,11 @@
                     const safeImg = escapeHTML(sanitizeImageUrl(item.eyecatch && item.eyecatch.url, 'chocomoka_new_year.webp'));
                     const safeTitle = escapeHTML(item.title || '');
                     const safeSummary = escapeHTML(item.summary || item.description || extractPlainSummary(item.content, 65));
-                    const articleHref = `article.html?id=${encodeURIComponent(item.id)}`;
+                    const baseHref = `article.html?id=${encodeURIComponent(item.id)}`;
+                    const articleHref = buildLocalizedHref(baseHref);
 
                     return `
-                        <a href="${articleHref}" class="bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
+                        <a href="${escapeHTML(articleHref)}" data-base-href="${escapeHTML(baseHref)}" class="bg-white rounded-2xl overflow-hidden border border-amber-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
                             <div class="relative w-28 sm:w-36 md:w-full h-auto md:h-44 bg-amber-100 shrink-0 overflow-hidden">
                                 <span class="hidden md:inline-block absolute top-3 left-3 ${badgeBg} text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow z-10">${escapeHTML(catName)}</span>
                                 <img src="${safeImg}" alt="${safeTitle}" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='chocomoka_new_year.webp';">
@@ -1628,7 +1682,6 @@
                     : `本日 ${hh}:${mm}時点 リアルタイム更新`;
             }
 
-            // 必ず △残り1枠×4、〇残り2枠×2、×満室×1 になるリアルな7日間配分（土曜に×満室を優先配置）
             const freeCounts = [1, 2, 1, 2, 1, 1, 0];
             let satIndex = -1;
             for (let i = 0; i < 7; i++) {
