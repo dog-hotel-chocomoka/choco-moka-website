@@ -114,24 +114,26 @@
         }
       }
 
-      /* 上品でくっきり読みやすい金塊カラー */
+      /* 純金インゴット（金塊）のような深みと艶のあるゴールドカラー */
       .text-gold-bullion {
         background: linear-gradient(
-          90deg,
-          #734602 0%,
-          #A66B06 30%,
-          #CC8E18 50%,
-          #9C6304 72%,
-          #6E4201 100%
+          110deg,
+          #7A4900 0%,
+          #B87A08 22%,
+          #E8B328 45%,
+          #C98A0C 62%,
+          #8C5600 82%,
+          #B87A08 100%
         );
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         font-weight: 800;
+        filter: drop-shadow(0 1px 0 rgba(255, 236, 179, 0.75));
       }
       @supports not (-webkit-background-clip: text) {
         .text-gold-bullion {
-          color: #8F5B04;
+          color: #9E6404;
         }
       }
 
@@ -590,21 +592,21 @@
                         </p>
                     </div>
 
-                    <div class="space-y-3.5 text-xs sm:text-base text-gray-800 leading-relaxed text-left sm:text-center font-medium">
-                        <p class="text-sm sm:text-lg" data-i18n-html="hero_desc_sanctuary">
-                            <span class="text-gold-bullion">🗝️ 1日3組限定・完全会員制のプライベート・サンクチュアリ</span>
+                    <div class="space-y-4 sm:space-y-5 text-xs sm:text-base text-gray-800 leading-[1.9] sm:leading-loose text-left sm:text-center font-medium">
+                        <p class="text-sm sm:text-lg leading-[1.85]" data-i18n-html="hero_desc_sanctuary">
+                            🗝️🏡🌿 <span class="text-gold-bullion">「1日3組限定・完全会員制」の<br class="sm:hidden">プライベート・サンクチュアリ</span>✨
                         </p>
-                        <p data-i18n-html="hero_desc1">
-                            <strong>大阪府高石市</strong>にある「チョコ＆モカ」は、小型犬専門の社会化教室・幼稚園のオーナー兼トレーナーが手がける、<span class="text-gold-bullion">愛犬の「社会化」と成長を育むプレミアムホテル</span>🌿✨
+                        <p class="leading-[1.9]" data-i18n-html="hero_desc1">
+                            <strong>大阪府高石市</strong>にある「チョコ＆モカ」は、小型犬専門の社会化教室・幼稚園のオーナー兼トレーナーが手がける、<br class="sm:hidden"><span class="text-gold-bullion">愛犬の「社会化」と成長を育むプレミアムホテル</span>🌿
                         </p>
-                        <p data-i18n-html="hero_desc2">
-                            <span class="text-gold-bullion">「ただ預かるだけでなく、愛犬が安心して成長できる場所を作りたい」という想いから、あえて「1日3組限定・完全会員制」にこだわりました✨</span>
+                        <p class="leading-[1.9]" data-i18n-html="hero_desc2">
+                            <span class="text-gold-bullion">「ただ預かるだけでなく、愛犬が安心して成長できる場所を作りたい」という想いから、あえて「1日3組限定・完全会員制」にこだわりました</span><br class="sm:hidden">✨
                         </p>
-                        <p data-i18n="hero_desc3">
+                        <p class="leading-[1.9]" data-i18n="hero_desc3">
                             日中は基本ケージフリーで楽しく遊びながら社会化を育み、夜間も24時間スタッフが常駐して大切にお預かりします🌿
                         </p>
-                        <p class="text-sm sm:text-lg" data-i18n-html="hero_desc4">
-                            <span class="text-gold-bullion">👑1日1組限定の愛犬専属・24時間お泊りシッターも大好評！</span>
+                        <p class="text-sm sm:text-lg leading-[1.85]" data-i18n-html="hero_desc4">
+                            👑<span class="text-gold-bullion">1日1組限定の愛犬専属・24時間お泊りシッターも大好評！</span>
                         </p>
                     </div>
 
@@ -1421,11 +1423,11 @@
             hero_box1: 'Give your beloved dog the best memories and growth!',
             hero_box2: 'Learn with joy, play freely, and sleep soundly.',
             hero_box3: '<span class="block">CHOCO &amp; MOCA is a premium hotel</span><span class="block">that nurtures your dog\'s "socialization"✨</span>',
-            hero_desc_sanctuary: '<span class="text-gold-bullion">🗝️ 3 Dogs/Day Limit • Members-Only Private Sanctuary</span>',
-            hero_desc1: 'Located in <strong>Takaishi-shi, Osaka</strong>, "CHOCO &amp; MOCA" is crafted by the owner &amp; trainer of a small-dog socialization school and kindergarten—a <span class="text-gold-bullion">premium hotel nurturing your dog\'s "socialization" and growth</span>🌿✨',
-            hero_desc2: '<span class="text-gold-bullion">Driven by our desire to "create a place where beloved dogs can grow with peace of mind, not just be kept," we intentionally limit our stay to "3 dogs/day, members-only"✨</span>',
+            hero_desc_sanctuary: '🗝️🏡🌿 <span class="text-gold-bullion">3 Dogs/Day Limit • Members-Only Private Sanctuary</span>✨',
+            hero_desc1: 'Located in <strong>Takaishi-shi, Osaka</strong>, "CHOCO &amp; MOCA" is crafted by the owner &amp; trainer of a small-dog socialization school and kindergarten—a <span class="text-gold-bullion">premium hotel nurturing your dog\'s "socialization" and growth</span>🌿',
+            hero_desc2: '<span class="text-gold-bullion">Driven by our desire to "create a place where beloved dogs can grow with peace of mind, not just be kept," we intentionally limit our stay to "3 dogs/day, members-only"</span>✨',
             hero_desc3: 'Dogs enjoy cage-free play during the day to nurture socialization, and stay safely under 24/7 staff supervision overnight🌿',
-            hero_desc4: '<span class="text-gold-bullion">👑Our 1-Family/Day Exclusive 24-Hour Live-in Pet Sitter is also hugely popular!</span>',
+            hero_desc4: '👑<span class="text-gold-bullion">Our 1-Family/Day Exclusive 24-Hour Live-in Pet Sitter is also hugely popular!</span>',
             cta_first: 'Book Initial Pet Hotel Consultation',
             cta_repeat: 'Returning Client Booking (Square)',
             cta_jump: 'View Hotel & VIP Stay Pricing ↓',
