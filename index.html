@@ -351,6 +351,18 @@
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "BreadcrumbList",
+          "@id": "https://chocomoka.com/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "小型犬専門の社会化教室＆ペットホテル チョコ＆モカ TOP",
+              "item": "https://chocomoka.com/"
+            }
+          ]
+        },
+        {
           "@type": ["LocalBusiness", "LodgingBusiness", "PetStore"],
           "@id": "https://chocomoka.com/#organization",
           "name": "小型犬専門の社会化教室＆ペットホテル チョコ＆モカ",
@@ -417,6 +429,14 @@
             "opens": "09:00",
             "closes": "19:00"
           }],
+          "amenityFeature": [
+            {"@type": "LocationFeatureSpecification", "name": "1日3組限定・完全会員制", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "24時間スタッフ常駐", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "日中ケージフリースペース", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "自宅ドアツードア送迎対応", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "三井住友海上賠償責任保険加入", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "キャッシュレス決済対応", "value": true}
+          ],
           "areaServed": [
             {"@type": "City", "name": "高石市"}, {"@type": "City", "name": "堺市"},
             {"@type": "AdministrativeArea", "name": "堺市西区"}, {"@type": "AdministrativeArea", "name": "堺市堺区"},
@@ -438,13 +458,34 @@
           ]
         },
         {
+          "@type": "Service",
+          "@id": "https://chocomoka.com/#service",
+          "name": "1日3組限定・24時間スタッフ常駐プレミアムペットホテル チョコ＆モカ",
+          "url": "https://chocomoka.com/",
+          "provider": {"@id": "https://chocomoka.com/#organization"},
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "プレミアムペットホテル・お泊りシッター料金プラン",
+            "itemListElement": [
+              {"@type": "Offer", "name": "スタンダードルーム（24時間・小型犬5kg以下）", "price": "4400", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "スタンダードルーム（24時間・小型犬8kg以下）", "price": "5500", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬5kg以下）", "price": "6600", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬8kg以下）", "price": "7700", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "1日1組限定の愛犬専属・24時間お泊りシッター（小型犬8kg以下）", "price": "9900", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "ショートステイ（一時預かり 180分）", "price": "1650", "priceCurrency": "JPY"}
+            ]
+          }
+        },
+        {
           "@type": "WebPage",
           "@id": "https://chocomoka.com/#webpage",
           "url": "https://chocomoka.com/",
           "name": "【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-08",
+          "dateModified": "2026-12-11",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
+          "mainEntity": {"@id": "https://chocomoka.com/#service"},
+          "breadcrumb": {"@id": "https://chocomoka.com/#breadcrumb"},
           "speakable": {
             "@type": "SpeakableSpecification",
             "cssSelector": ["#why-chocomoka", "#area-faq"]
@@ -490,7 +531,7 @@
               "name": "他の犬が苦手な怖がりな小型犬や、10歳以上のシニア犬（高齢犬）でも宿泊できますか？「完全会員制」とはどのような仕組みですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "はい、小型犬専門・1日3組限定のため、他の犬が苦手な子やシニア犬も性格や体調に合わせて個別に見守りいたします。すべてのワンちゃんに安心・安全な環境をお約束するため、初回ご利用前に必ずご自宅での事前打ち合わせ（初回カルテ作成料¥2,200税込）とワクチン・健康状態の確認を行う「完全会員制」を採用しております。"
+                "text": "はい、小型犬専門・1日3組限定のため、他の犬が苦手な子やシニア犬も性格や体調に合わせて個別に見守りいたします。すべてのワンちゃんに安心・安全な環境をお約束するため、初回ご利用前に必ず飼い主様のご自宅での事前打ち合わせ（初回カルテ作成料¥2,200税込）とワクチン・健康状態の確認を行う「完全会員制」を採用しております。"
               }
             }
           ]
@@ -1108,7 +1149,7 @@
                         </summary>
                         <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-amber-100 flex items-start gap-2.5 text-xs sm:text-sm text-gray-700 leading-relaxed font-medium">
                             <span class="bg-orange-500 text-white text-xs font-extrabold w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5">A</span>
-                            <p data-i18n="fa5">はい、小型犬専門・1日3組限定のため、他の犬が苦手な子やシニア犬も性格や体調に合わせて個別に見守りいたします。すべてのワンちゃんに安心・安全な環境をお約束するため、初回ご利用前に必ずご自宅での事前打ち合わせ（初回カルテ作成料¥2,200税込）とワクチン・健康状態の確認を行う「完全会員制」を採用しております。</p>
+                            <p data-i18n="fa5">はい、小型犬専門・1日3組限定のため、他の犬が苦手な子やシニア犬も性格や体調に合わせて個別に見守りいたします。すべてのワンちゃんに安心・安全な環境をお約束するため、初回ご利用前に必ず飼い主様のご自宅での事前打ち合わせ（初回カルテ作成料¥2,200税込）とワクチン・健康状態の確認を行う「完全会員制」を採用しております。</p>
                         </div>
                     </details>
                 </div>
@@ -1277,7 +1318,7 @@
             <button type="button" onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center font-bold text-lg" aria-label="閉じる">✕</button>
             <h3 id="modalTitle" class="text-lg font-extrabold text-amber-950" data-i18n="modal_title">初回ご利用者様へのお願い（事前打合せ）</h3>
             <p id="modalSelectedDateNote" class="hidden bg-amber-100/80 border border-amber-300 text-amber-950 text-xs font-extrabold px-3 py-2 rounded-xl"></p>
-            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="modal_desc">安全確保のため、初回お預かり前にご自宅での事前打ち合わせ（初回カルテ作成料 ￥2,200税込）を実施しております。</p>
+            <p class="text-xs text-gray-600 leading-relaxed" data-i18n-html="modal_desc">安全確保のため、初回お預かり前に飼い主様のご自宅での事前打ち合わせ（初回カルテ作成料 ￥2,200税込）を実施しております。<span class="block mt-1 font-bold text-amber-900">※予約の際は飼い主様の住所登録をお願い致します。</span></p>
 
             <button type="button" id="agreeTriggerBtn" onclick="handleTermsTriggerClick()" aria-pressed="false" class="w-full flex items-center gap-2.5 bg-amber-50 hover:bg-amber-100/80 p-3.5 rounded-xl border-2 border-amber-300 text-xs font-extrabold text-amber-950 text-left cursor-pointer min-h-[48px] transition">
                 <span id="agreeCheckVisual" class="terms-check-box" aria-hidden="true"></span>
@@ -1315,7 +1356,12 @@
                     </p>
                     <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1.5"><h4 class="font-extrabold text-amber-950 text-sm">■ 第1条（預かり対象ペットの情報）</h4><p>初回カルテ作成時に、ペットのお名前、犬種・猫種・その他、性別／去勢・避妊の有無、年齢・生年月日・体重、かかりつけ動物病院、狂犬病予防注射（犬のみ・1年以内）、混合ワクチン接種（犬5種以上・1年以内）、ノミ・マダニ・フィラリア予防、既往症・持病・アレルギー、フード名・給餌方法、SNS公開許可の有無をご申告いただきます。</p></div>
                     <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1.5"><h4 class="font-extrabold text-amber-950 text-sm">■ 第2条（利用条件および提出書類）</h4><ol class="list-decimal list-inside space-y-1.5 pl-1 font-medium"><li><strong>本人確認：</strong>利用者の本人確認書類（運転免許証、パスポート、マイナンバーカード等）をご提示いただき、その写しを提出すること。</li><li><strong>初回登録料・事前決済：</strong>新規利用者は、初回カルテ登録料（1頭につき税込2,200円）および初回サービス料金の事前決済（クレジットカード決済）が必要です。</li><li><strong>予防接種・駆除：</strong>1年以内の「狂犬病予防注射済証」「混合ワクチン接種証明書（犬5種以上）」および予約日の2週間前までのノミ・マダニ・フィラリア予防確認書類の写しを提出すること。</li><li><strong>健康・行動条件：</strong>伝染病・重篤な疾患・発情期（ヒート中）・著しい噛み癖や攻撃性がないこと。</li></ol></div>
-                    <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1"><h4 class="font-extrabold text-amber-950 text-sm">■ 第3条（サービス料金）</h4><p>公式ページまたは予約サイト等に定める料金表および支払期日に同意の上、お支払いいただきます。</p></div>
+                    <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1.5">
+                        <h4 class="font-extrabold text-amber-950 text-sm">■ 第3条（サービス料金・お支払い方法について）</h4>
+                        <p>公式ページまたは予約サイト等に定める料金表および支払期日に同意の上、お支払いいただきます。</p>
+                        <p>ペットホテル・一時預かり・しつけ教室＆犬の幼稚園の料金には、散歩は含まれていません。散歩をご利用の際は、(別途￥1,100税込)必要です。</p>
+                        <p>お支払い方法について、利用者からのお支払い方法の申告(指定)がない場合、当店は利用者が事前登録しているクレジットカード会社に、請求できることに同意するものとする。</p>
+                    </div>
                     <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1"><h4 class="font-extrabold text-amber-950 text-sm">■ 第4条（緊急時の対応と医療措置）</h4><p>体調不良・ケガ等緊急時は指定または近隣動物病院へ搬送し、発生した医療費・通院費・救急対応費（60分毎に税込2,200円）は利用者負担となります。受託中は善管注意義務をもって安全管理に努めます。</p></div>
                     <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1"><h4 class="font-extrabold text-amber-950 text-sm">■ 第5条（免責事項および損害賠償の範囲）</h4><p>天災地変・特異体質や持病の急変等、当店に故意または重過失がない事由を除き、重大な過失時は加入の事業賠償責任保険補償限度額および直接の獣医師治療費相当額を上限として賠償します。</p></div>
                     <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200 space-y-1"><h4 class="font-extrabold text-amber-950 text-sm">■ 第6条（お迎えの遅延および長期不通時の措置）</h4><p>お迎え遅延時は速やかにSMSにてご連絡ください。事前連絡なく3日以上不通の場合は関係法令に基づき対処いたします。</p></div>
@@ -1517,7 +1563,7 @@
             fq4: 'Can I use the hotel for travel/business trips via Kansai Airport (KIX)? What are check-in/out hours and short-stay options?',
             fa4: 'Drop-off and pick-up hours are 09:00–19:00 (¥550 per 60 min overtime). Just 3 minutes on foot from Takashinohama Station (near Hagoromo), we offer easy access to Kansai Airport and Osaka City. Short Stay daycare (180 min for ¥1,650) is also available.',
             fq5: 'Can shy small dogs or senior dogs (10+ years) stay? How does the "Members-Only" system work?',
-            fa5: 'Yes! With our 3-dogs-per-day small-dog limit, shy dogs and seniors receive individualized care. To ensure safety for all dogs, we conduct an in-home initial consultation (chart fee ¥2,200 tax incl.) and vaccination/health check prior to the first stay.',
+            fa5: 'Yes! With our 3-dogs-per-day small-dog limit, shy dogs and seniors receive individualized care. To ensure safety for all dogs, we conduct an in-home initial consultation at the owner\'s home (chart fee ¥2,200 tax incl.) and vaccination/health check prior to the first stay.',
             col_h2: '📚 Dog Life & Care Column',
             col_sub: 'Expert tips from our pro trainer on puppy socialization, hotel prep, and home care',
             col_read: 'Read Article →',
@@ -1533,7 +1579,7 @@
             map_app_btn: '🧭 Open in Google Maps App ↗',
             bar_line: 'LINE Chat', bar_first: '1st Booking', bar_repeat: 'Returning',
             modal_title: 'First-Time Client Consultation Request',
-            modal_desc: 'For your dog\'s safety, we conduct an in-home initial consultation (individual chart fee ¥2,200 tax incl.) prior to your first stay.',
+            modal_desc: 'For safety assurance, we conduct an initial consultation at the owner\'s home (initial chart creation fee ¥2,200 tax incl.) prior to your first stay.<span class="block mt-1 font-bold text-amber-900">*Please register the owner\'s home address when making your reservation.</span>',
             modal_agree: 'I agree to the Terms of Service (ID check, vaccination certificate & initial meeting).',
             modal_agree_hint: '▶ Tap to read full Terms of Service (PDF)',
             modal_agree_checked: '✓ Terms of Service reviewed & agreed (tap to uncheck)',
