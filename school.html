@@ -7,6 +7,8 @@
     <meta name="format-detection" content="telephone=no">
     <meta name="geo.region" content="JP-27">
     <meta name="geo.placename" content="大阪府高石市高師浜４丁目８−１６">
+    <meta name="geo.position" content="34.5378;135.4328">
+    <meta name="ICBM" content="34.5378, 135.4328">
     
     <!-- スマホ検索ヒット率＆CTR最大化メタタグ（先頭32文字に地域×核キーワード集約） -->
     <title>【高石市・堺市・和泉市】小型犬専門のしつけ教室＆犬の幼稚園 チョコ＆モカ｜1日3組限定</title>
@@ -47,6 +49,18 @@
     <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://chocomoka.microcms.io">
     <link rel="dns-prefetch" href="https://line.me">
+
+    <!-- 言語状態の即時判定（ページ遷移時の英語引き継ぎ遅延ゼロ化） -->
+    <script>
+      (function() {
+        try {
+          var p = new URLSearchParams(window.location.search);
+          if (p.get('lang') === 'en' || localStorage.getItem('chocomoka_lang') === 'en') {
+            document.documentElement.lang = 'en';
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- 静的ビルド済み軽量CSS -->
     <link rel="stylesheet" href="style.min.css">
@@ -105,23 +119,26 @@
         font-weight: 800;
       }
 
+      /* 純金インゴット（金塊）のような深みと艶のあるゴールドカラー */
       .text-gold-bullion {
         background: linear-gradient(
-          90deg,
-          #734602 0%,
-          #A66B06 30%,
-          #CC8E18 50%,
-          #9C6304 72%,
-          #6E4201 100%
+          110deg,
+          #7A4900 0%,
+          #B87A08 22%,
+          #E8B328 45%,
+          #C98A0C 62%,
+          #8C5600 82%,
+          #B87A08 100%
         );
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         font-weight: 800;
+        filter: drop-shadow(0 1px 0 rgba(255, 236, 179, 0.75));
       }
       @supports not (-webkit-background-clip: text) {
         .text-gold-bullion {
-          color: #8F5B04;
+          color: #9E6404;
         }
       }
 
@@ -308,6 +325,11 @@
             "postalCode": "592-0004",
             "addressCountry": "JP"
           },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 34.5378,
+            "longitude": 135.4328
+          },
           "hasMap": "https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%9E%8B%E7%8A%AC%E5%B0%82%E9%96%80%E3%81%AE%E7%A4%BE%E4%BC%9A%E5%8C%96%E6%95%99%E5%AE%A4%EF%BC%86%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%81%E3%83%A7%E3%82%B3%EF%BC%86%E3%83%A2%E3%82%AB+%E3%80%92592-0004+%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%AB%98%E7%9F%B3%E5%B8%82%E9%AB%98%E5%B8%AB%E6%B5%9C%EF%BC%94%E4%B8%81%E7%9B%AE%EF%BC%98%E2%88%92%EF%BC%91%EF%BC%96",
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
@@ -367,7 +389,7 @@
             "itemListElement": [
               {
                 "@type": "Offer",
-                "name": "1日お預かり社会化教室（1日3組限定・犬の幼稚園 09:00〜17:00）",
+                "name": "1日お預かり社会化教室（1日3組限定・犬の幼稚園 09:00〜17:00・散歩別）",
                 "price": "6600",
                 "priceCurrency": "JPY"
               },
@@ -375,6 +397,12 @@
                 "@type": "Offer",
                 "name": "ちょこモカ幼稚園・8回登園パスポート（1回あたり5,500円 × 8回分・有効期限1年・合計8,800円おトク）",
                 "price": "44000",
+                "priceCurrency": "JPY"
+              },
+              {
+                "@type": "Offer",
+                "name": "お散歩オプション（ペットホテル・一時預かり・しつけ教室＆犬の幼稚園ご利用時）",
+                "price": "1100",
                 "priceCurrency": "JPY"
               }
             ]
@@ -386,7 +414,7 @@
           "url": "https://chocomoka.com/school.html",
           "name": "【高石市・堺市・和泉市】小型犬専門のしつけ教室＆犬の幼稚園 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-07",
+          "dateModified": "2026-12-11",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "mainEntity": {"@id": "https://chocomoka.com/school.html#service"},
           "speakable": {
@@ -712,6 +740,7 @@
                 </div>
 
                 <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 font-bold text-emerald-950">
+                    <p class="text-red-700" data-i18n="walk_opt_note">🐾 お散歩オプション：しつけ教室＆犬の幼稚園の料金には散歩は含まれていません。散歩をご利用の際は別途￥1,100（税込）が必要です。</p>
                     <p data-i18n="shuttle_title">🚗 ご自宅送迎料金：店舗（高石市高師浜）から片道5km以内¥550（以降5kmごとに+¥550）</p>
                     <p class="text-gray-700 font-medium leading-relaxed" data-i18n="shuttle_desc">※高石市から車で約30分圏内のご自宅まで朝夕登園送迎に対応しております（詳細は下記「対応エリア」をご参照ください）。駐車スペースがない場合のコインパーキング代および遠方での高速道路利用時は往復実費を頂戴いたします。</p>
                 </div>
@@ -886,7 +915,7 @@
                 </div>
 
                 <div class="text-center pt-2">
-                    <a href="save_school_blog.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-100 text-emerald-950 border-2 border-emerald-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm min-h-[48px] transition">
+                    <a href="save_school_blog.html" data-fast-nav class="fast-nav-link w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-emerald-100 text-emerald-950 border-2 border-emerald-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm min-h-[48px] transition">
                         <span data-i18n="voice_more">📜 これまでの小型犬オーナー様の声をもっと見る</span>
                         <svg class="w-4 h-4 text-emerald-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
@@ -990,7 +1019,7 @@
                 </div>
 
                 <div id="school-blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                    <a href="article.html?id=1" class="bg-white rounded-2xl overflow-hidden border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
+                    <a href="article.html?id=1" data-fast-nav class="fast-nav-link bg-white rounded-2xl overflow-hidden border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
                         <div class="relative w-28 sm:w-36 md:w-full h-auto md:h-44 bg-emerald-100 shrink-0 overflow-hidden">
                             <span class="hidden md:inline-block absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow z-10" data-i18n="col_cat_badge">社会化教室・しつけ教室</span>
                             <img src="dog-training-puppy-kindergarten-sakai-takaishi-izumi-chocomoka.webp" alt="生後3ヶ月までに決まる！一生を左右する「パピー期社会化」の秘訣" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" decoding="async">
@@ -1040,7 +1069,7 @@
                                     <span class="block font-bold text-emerald-900"><span class="inline-block w-[7.5em]">動物取扱責任者</span>：齋藤 健太郎</span>
                                 </dd>
                             </div>
-                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">関連ページ</dt><dd class="space-x-2"><a href="index.html" data-fast-nav class="fast-nav-link text-amber-800 underline font-bold" data-i18n="rel_hotel">ペットホテルTOP</a> / <a href="save_school_blog.html" class="text-emerald-700 underline font-bold" data-i18n="rel_voice">小型犬オーナー様の声</a> / <a href="sitter.html" data-fast-nav class="fast-nav-link text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
+                            <div class="flex"><dt class="w-24 font-bold text-amber-900 shrink-0" data-i18n="acc_k_rel">関連ページ</dt><dd class="space-x-2"><a href="index.html" data-fast-nav class="fast-nav-link text-amber-800 underline font-bold" data-i18n="rel_hotel">ペットホテルTOP</a> / <a href="save_school_blog.html" data-fast-nav class="fast-nav-link text-emerald-700 underline font-bold" data-i18n="rel_voice">小型犬オーナー様の声</a> / <a href="sitter.html" data-fast-nav class="fast-nav-link text-blue-700 underline font-bold" data-i18n="rel_sitter">ペットシッター</a></dd></div>
                         </dl>
                     </div>
 
@@ -1078,7 +1107,7 @@
             <div class="flex justify-center flex-wrap gap-4 font-bold text-amber-300">
                 <a href="index.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="rel_hotel">ペットホテルTOP</a>
                 <a href="school.html" class="hover:underline" data-i18n="nav_school">しつけ教室・幼稚園</a>
-                <a href="save_school_blog.html" class="hover:underline" data-i18n="rel_voice">小型犬オーナー様の声</a>
+                <a href="save_school_blog.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="rel_voice">小型犬オーナー様の声</a>
                 <a href="sitter.html" data-fast-nav class="fast-nav-link hover:underline" data-i18n="nav_sitter">ペットシッター・散歩代行</a>
             </div>
             <p class="font-bold text-white" data-i18n="acc_v_name">小型犬専門の社会化教室＆ペットホテル チョコ＆モカ</p>
@@ -1120,8 +1149,8 @@
     <div id="firstTimeModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 relative shadow-2xl space-y-4">
             <button type="button" onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center font-bold text-lg" aria-label="閉じる">✕</button>
-            <h3 id="modalTitle" class="text-lg font-extrabold text-emerald-950" data-i18n="modal_title">初回カウンセリング・事前打合せのご予約</h3>
-            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="modal_desc">1日3組限定の少人数制のため、愛犬の性格や現在のお悩みに合わせた最適なトレーニングプランを作成する初回カウンセリング（個別カルテ作成料 ￥2,200税込）を実施しております。</p>
+            <h3 id="modalTitle" class="text-lg font-extrabold text-emerald-950" data-i18n="modal_title">初回ご利用者様へのお願い（事前打合せ）</h3>
+            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="modal_desc">安全確保のため、初回お預かり前に飼い主様のご自宅での事前打ち合わせ（初回カルテ作成料 ￥2,200税込）を実施しております。※予約の際は飼い主様の住所登録をお願い致します。</p>
 
             <button type="button" id="agreeTriggerBtn" onclick="handleTermsTriggerClick()" aria-pressed="false" class="w-full flex items-center gap-2.5 bg-emerald-50 hover:bg-emerald-100/80 p-3.5 rounded-xl border-2 border-emerald-300 text-xs font-extrabold text-emerald-950 text-left cursor-pointer min-h-[48px] transition">
                 <span id="agreeCheckVisual" class="terms-check-box" aria-hidden="true"></span>
@@ -1154,18 +1183,23 @@
                 </div>
 
                 <div id="termsPdfScrollBody" tabindex="0" class="terms-modal-body space-y-4 text-xs text-gray-800 leading-relaxed">
-                    <p class="font-bold text-emerald-950">
+                    <p class="font-bold text-emerald-950" data-i18n="pdf_intro">
                         申込者（以下「利用者」という）は、チョコ＆モカ（以下「当店」という）の提供するサービスを利用するにあたり、以下の規約および注意事項に同意し、これを遵守することを誓約します。
                     </p>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第1条（預かり対象ペットの情報）</h4><p>初回カルテ作成時に、ペットのお名前、犬種・猫種・その他、性別／去勢・避妊の有無、年齢・生年月日・体重、かかりつけ動物病院、狂犬病予防注射（犬のみ・1年以内）、混合ワクチン接種（犬5種以上・1年以内）、ノミ・マダニ・フィラリア予防、既往症・持病・アレルギー、フード名・給餌方法、SNS公開許可の有無をご申告いただきます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第2条（利用条件および提出書類）</h4><ol class="list-decimal list-inside space-y-1.5 pl-1 font-medium"><li><strong>本人確認：</strong>利用者の本人確認書類（運転免許証、パスポート、マイナンバーカード等）をご提示いただき、その写しを提出すること。</li><li><strong>初回登録料・事前決済：</strong>新規利用者は、初回カルテ登録料（1頭につき税込2,200円）および初回サービス料金の事前決済（クレジットカード決済）が必要です。</li><li><strong>予防接種・駆除：</strong>1年以内の「狂犬病予防注射済証」「混合ワクチン接種証明書（犬5種以上）」および予約日の2週間前までのノミ・マダニ・フィラリア予防確認書類の写しを提出すること。</li><li><strong>健康・行動条件：</strong>伝染病・重篤な疾患・発情期（ヒート中）・著しい噛み癖や攻撃性がないこと。</li></ol></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第3条（サービス料金）</h4><p>公式ページまたは予約サイト等に定める料金表および支払期日に同意の上、お支払いいただきます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第4条（緊急時の対応と医療措置）</h4><p>体調不良・ケガ等緊急時は指定または近隣動物病院へ搬送し、発生した医療費・通院費・救急対応費（60分毎に税込2,200円）は利用者負担となります。受託中は善管注意義務をもって安全管理に努めます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第5条（免責事項および損害賠償の範囲）</h4><p>天災地変・特異体質や持病の急変等、当店に故意または重過失がない事由を除き、重大な過失時は加入の事業賠償責任保険補償限度額および直接の獣医師治療費相当額を上限として賠償します。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第6条（お迎えの遅延および長期不通時の措置）</h4><p>お迎え遅延時は速やかにSMSにてご連絡ください。事前連絡なく3日以上不通の場合は関係法令に基づき対処いたします。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第7条（キャンセル・遅刻規約）</h4><p>変更・キャンセルは予約サイトまたはSMS（070-9440-8118）にて受付。前日13:00まで無料／13:00〜19:00は50%／19:00以降・当日は100%。10分以上の遅刻は必ずSMSでご連絡ください。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第8条（鍵の取扱い）</h4><p>鍵のお預かり・返却は対面手渡しを基本とし、必要に応じて鍵受け取り・受け渡しサービス（各税込1,650円）をご利用いただけます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第9条（個人情報・本人確認書類の取扱い）</h4><p>取得した個人情報および本人確認書類の写しは厳重に施錠保管し、サービス運営・緊急連絡目的にのみ利用いたします。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5" data-i18n-html="pdf_art1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第1条（預かり対象ペットの情報）</h4><p>初回カルテ作成時に、ペットのお名前、犬種・猫種・その他、性別／去勢・避妊の有無、年齢・生年月日・体重、かかりつけ動物病院、狂犬病予防注射（犬のみ・1年以内）、混合ワクチン接種（犬5種以上・1年以内）、ノミ・マダニ・フィラリア予防、既往症・持病・アレルギー、フード名・給餌方法、SNS公開許可の有無をご申告いただきます。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5" data-i18n-html="pdf_art2"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第2条（利用条件および提出書類）</h4><ol class="list-decimal list-inside space-y-1.5 pl-1 font-medium"><li><strong>本人確認：</strong>利用者の本人確認書類（運転免許証、パスポート、マイナンバーカード等）をご提示いただき、その写しを提出すること。</li><li><strong>初回登録料・事前決済：</strong>新規利用者は、初回カルテ登録料（1頭につき税込2,200円）および初回サービス料金の事前決済（クレジットカード決済）が必要です。</li><li><strong>予防接種・駆除：</strong>1年以内の「狂犬病予防注射済証」「混合ワクチン接種証明書（犬5種以上）」および予約日の2週間前までのノミ・マダニ・フィラリア予防確認書類の写しを提出すること。</li><li><strong>健康・行動条件：</strong>伝染病・重篤な疾患・発情期（ヒート中）・著しい噛み癖や攻撃性がないこと。</li></ol></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5" data-i18n-html="pdf_art3">
+                        <h4 class="font-extrabold text-emerald-950 text-sm">■ 第3条（サービス料金・お支払い方法について）</h4>
+                        <p>公式ページまたは予約サイト等に定める料金表および支払期日に同意の上、お支払いいただきます。</p>
+                        <p class="font-bold text-red-700">ペットホテル・一時預かり・しつけ教室＆犬の幼稚園の料金には、散歩は含まれていません。散歩をご利用の際は、(別途￥1,100税込)必要です。</p>
+                        <p class="font-medium">お支払い方法について、利用者からのお支払い方法の申告(指定)がない場合、当店は利用者が事前登録しているクレジットカード会社に、請求できることに同意するものとする。</p>
+                    </div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art4"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第4条（緊急時の対応と医療措置）</h4><p>体調不良・ケガ等緊急時は指定または近隣動物病院へ搬送し、発生した医療費・通院費・救急対応費（60分毎に税込2,200円）は利用者負担となります。受託中は善管注意義務をもって安全管理に努めます。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第5条（免責事項および損害賠償の範囲）</h4><p>天災地変・特異体質や持病の急変等、当店に故意または重過失がない事由を除き、重大な過失時は加入の事業賠償責任保険補償限度額および直接の獣医師治療費相当額を上限として賠償します。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art6"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第6条（お迎えの遅延および長期不通時の措置）</h4><p>お迎え遅延時は速やかにSMSにてご連絡ください。事前連絡なく3日以上不通の場合は関係法令に基づき対処いたします。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art7"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第7条（キャンセル・遅刻規約）</h4><p>変更・キャンセルは予約サイトまたはSMS（070-9440-8118）にて受付。前日13:00まで無料／13:00〜19:00は50%／19:00以降・当日は100%。10分以上の遅刻は必ずSMSでご連絡ください。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art8"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第8条（鍵の取扱い）</h4><p>鍵のお預かり・返却は対面手渡しを基本とし、必要に応じて鍵受け取り・受け渡しサービス（各税込1,650円）をご利用いただけます。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1" data-i18n-html="pdf_art9"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第9条（個人情報・本人確認書類の取扱い）</h4><p>取得した個人情報および本人確認書類の写しは厳重に施錠保管し、サービス運営・緊急連絡目的にのみ利用いたします。</p></div>
                 </div>
 
                 <div class="p-3.5 sm:p-4 bg-emerald-50 border-t border-emerald-200 flex flex-col sm:flex-row gap-2 shrink-0">
@@ -1188,36 +1222,68 @@
         };
 
         const DEFAULT_SCHOOL_IMG = 'dog-training-puppy-kindergarten-sakai-takaishi-izumi-chocomoka.webp';
+        const JP_CACHE = {};
+        let currentLang = 'ja';
 
-        /* スマホでのページ遷移（index.html / sitter.html）を遅延ゼロで超高速実行 */
+        /* 英語状態を維持したまま内部ページ遷移するヘルパー */
+        function buildLocalizedHref(rawHref) {
+            if (!rawHref) return rawHref;
+            if (/^(https?:|tel:|mailto:|#)/i.test(rawHref)) return rawHref;
+            try {
+                const url = new URL(rawHref, window.location.href);
+                if (url.origin !== window.location.origin) return rawHref;
+                if (currentLang === 'en') {
+                    url.searchParams.set('lang', 'en');
+                } else {
+                    url.searchParams.delete('lang');
+                }
+                return url.pathname + url.search + url.hash;
+            } catch (e) {
+                return rawHref;
+            }
+        }
+
+        function syncInternalLinksWithLang() {
+            document.querySelectorAll('a[href]').forEach(anchor => {
+                if (!anchor.dataset.baseHref) {
+                    anchor.dataset.baseHref = anchor.getAttribute('href');
+                }
+                const base = anchor.dataset.baseHref;
+                if (!base || /^(https?:|tel:|mailto:|#)/i.test(base)) return;
+                anchor.setAttribute('href', buildLocalizedHref(base));
+            });
+        }
+
+        /* スマホでのページ遷移（index.html / sitter.html 等）を言語維持＆遅延ゼロで超高速実行 */
         (function setupInstantMobileNavigation() {
             const prefetched = new Set();
-            function warmPrefetch(href) {
-                if (!href || prefetched.has(href)) return;
-                prefetched.add(href);
+            function warmPrefetch(rawHref) {
+                const targetHref = buildLocalizedHref(rawHref);
+                if (!targetHref || prefetched.has(targetHref)) return;
+                prefetched.add(targetHref);
                 const link = document.createElement('link');
                 link.rel = 'prefetch';
-                link.href = href;
+                link.href = targetHref;
                 link.as = 'document';
                 document.head.appendChild(link);
             }
 
             document.addEventListener('DOMContentLoaded', function() {
                 document.querySelectorAll('a[data-fast-nav]').forEach(anchor => {
-                    const href = anchor.getAttribute('href');
-                    if (!href) return;
-                    anchor.addEventListener('touchstart', () => warmPrefetch(href), { passive: true });
-                    anchor.addEventListener('pointerenter', () => warmPrefetch(href), { passive: true });
+                    const baseHref = anchor.getAttribute('href');
+                    if (!baseHref) return;
+                    anchor.addEventListener('touchstart', () => warmPrefetch(anchor.dataset.baseHref || baseHref), { passive: true });
+                    anchor.addEventListener('pointerenter', () => warmPrefetch(anchor.dataset.baseHref || baseHref), { passive: true });
                     anchor.addEventListener('click', function(e) {
                         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                         e.preventDefault();
-                        window.location.assign(href);
+                        window.location.assign(buildLocalizedHref(anchor.dataset.baseHref || baseHref));
                     });
                 });
             });
         })();
 
-        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業4行表示対応済み） */
+        /* ワンクリック英語/日本語切替辞書（LINE相談ボタン・動物取扱業4行表示・利用規約第3条追記対応済み） */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
             header_brand: 'CHOCO & MOCA',
@@ -1273,6 +1339,7 @@
             card2_box2: '\\ Save ¥8,800 in Total! /',
             card2_box3: 'More than 1 full session free! Exclusive 8-visit pass for returning students ✨',
             card2_list: '<li>・Eligibility: Dogs who completed a 1-Day Socialization trial</li><li>・Includes: 8 × 1-Day Socialization School sessions (09:00–17:00)</li><li>・Validity: Valid for 1 year from purchase date</li>',
+            walk_opt_note: '🐾 Walking Option: Walks are not included in the Dog Training School & Kindergarten fees. If you wish to add a walk, an additional ¥1,100 (tax incl.) is required.',
             shuttle_title: '🚗 Home Shuttle Fee: ¥550 within 5km one-way from Takashinohama (+¥550 per additional 5km)',
             shuttle_desc: '*Door-to-door shuttle available within ~30 min drive from Takaishi (see Coverage below for full list). Actual coin parking or highway tolls apply if required.',
             pay_cap: '💳 Cash, Credit Cards (VISA/Mastercard/JCB/AMEX), E-Money (iD/QUICPay) & QR Payments (PayPay/d-Barai/Rakuten Pay/au PAY/Merpay) accepted',
@@ -1344,8 +1411,8 @@
             bar_line: 'LINE Chat',
             bar_first: '1st Counseling',
             bar_repeat: 'Returning',
-            modal_title: 'Book Initial Training Counseling',
-            modal_desc: 'Because we limit enrollment to 3 dogs per day, we conduct an initial counseling session (individual chart creation fee ¥2,200 tax incl.) to design the best plan for your dog.',
+            modal_title: 'First-Time Client Request (Initial Consultation)',
+            modal_desc: 'To ensure safety, we conduct an initial consultation at the owner\'s home (individual chart creation fee ¥2,200 tax incl.) prior to your first stay. *Please register the owner\'s residential address when making a reservation.',
             modal_agree: 'I agree to the Terms of Service (ID check, vaccination certificate & initial meeting).',
             modal_agree_hint: '▶ Tap to read full Terms of Service (PDF)',
             modal_agree_checked: '✓ Terms of Service reviewed & agreed (tap to uncheck)',
@@ -1354,12 +1421,11 @@
             pdf_title: '📄 Terms of Service & Consent Agreement (Articles 1–9)',
             pdf_sub: 'Please scroll down to read the full agreement.',
             pdf_open_orig: 'Open Original PDF ↗',
+            pdf_intro: 'The applicant (hereinafter referred to as the "User") agrees to and pledges to comply with the following Terms of Service and precautions when using the services provided by CHOCO & MOCA (hereinafter referred to as the "Shop").',
+            pdf_art3: '<h4 class="font-extrabold text-emerald-950 text-sm">■ Article 3 (Service Fees &amp; Payment Methods)</h4><p>The User shall pay the fees in accordance with the price list and payment due dates specified on the official website or booking site.</p><p class="font-bold text-red-700">Walks are not included in the fees for the Pet Hotel, Short Stay (Daycare), or Dog Training School &amp; Kindergarten. If a walk is requested, an additional fee of ¥1,100 (tax incl.) is required.</p><p class="font-medium">Regarding payment methods, if the User does not specify or declare a preferred payment method, the User agrees that the Shop may charge the credit card company pre-registered by the User.</p>',
             pdf_agree_btn: '✓ I Agree to the Terms of Service',
             pdf_close_btn: 'Close'
         };
-
-        const JP_CACHE = {};
-        let currentLang = 'ja';
 
         function applyLanguage(lang) {
             const isEn = lang === 'en';
@@ -1381,9 +1447,17 @@
             if (btnLabel) btnLabel.textContent = isEn ? '日本語' : 'EN';
 
             currentLang = lang;
+            syncInternalLinksWithLang();
             const cb = document.getElementById('agreeCheckbox');
             if (cb) setAgreementState(cb.checked);
-            try { localStorage.setItem('chocomoka_lang', lang); } catch (e) {}
+
+            try {
+                localStorage.setItem('chocomoka_lang', lang);
+                const curUrl = new URL(window.location.href);
+                if (isEn) curUrl.searchParams.set('lang', 'en');
+                else curUrl.searchParams.delete('lang');
+                window.history.replaceState({}, '', curUrl.pathname + curUrl.search + curUrl.hash);
+            } catch (e) {}
         }
 
         function toggleLanguage() {
@@ -1586,10 +1660,11 @@
                     const safeImg = escapeHTML(sanitizeImageUrl(item.eyecatch && item.eyecatch.url, DEFAULT_SCHOOL_IMG));
                     const safeTitle = escapeHTML(item.title || '');
                     const safeSummary = escapeHTML(item.summary || item.description || extractPlainSummary(item.content, 65));
-                    const articleHref = `article.html?id=${encodeURIComponent(item.id)}`;
+                    const baseHref = `article.html?id=${encodeURIComponent(item.id)}`;
+                    const articleHref = buildLocalizedHref(baseHref);
 
                     return `
-                        <a href="${articleHref}" class="bg-white rounded-2xl overflow-hidden border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
+                        <a href="${escapeHTML(articleHref)}" data-base-href="${escapeHTML(baseHref)}" class="bg-white rounded-2xl overflow-hidden border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-row md:flex-col group">
                             <div class="relative w-28 sm:w-36 md:w-full h-auto md:h-44 bg-emerald-100 shrink-0 overflow-hidden">
                                 <span class="hidden md:inline-block absolute top-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow z-10">${escapeHTML(catLabel)}</span>
                                 <img src="${safeImg}" alt="${safeTitle}" width="400" height="250" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${DEFAULT_SCHOOL_IMG}';">
@@ -1600,7 +1675,7 @@
                                     <h3 class="text-xs sm:text-sm md:text-base font-extrabold text-choco-950 mb-1.5 leading-snug line-clamp-2 group-hover:text-emerald-700 transition">${safeTitle}</h3>
                                     <p class="hidden sm:block text-xs text-choco-800 line-clamp-2 leading-relaxed">${safeSummary}</p>
                                 </div>
-                                <span class="inline-flex items-center gap-1 text-emerald-700 font-bold text-[11px] sm:text-xs mt-2 group-hover:underline">
+                                <span class="inline-flex items-center gap-1 text-emerald-700 font-bold text-[11px] sm:text-xs mt-2 group-hover:underline" data-i18n="col_read">
                                     ${escapeHTML(readLabel)}
                                 </span>
                             </div>
