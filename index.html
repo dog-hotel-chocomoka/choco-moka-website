@@ -55,7 +55,7 @@
     <!-- 静的ビルド済み軽量CSS -->
     <link rel="stylesheet" href="style.min.css">
 
-    <!-- Core Web Vitals（LCP / INP / CLS）最適化＆LINE特典カード＆金塊カラー＆FAQ折りたたみ＆スマホ画像拡大ライトボックス＆モーダル確実スクロールCSS -->
+    <!-- Core Web Vitals（LCP / INP / CLS）最適化＆視認性強化CSS -->
     <style>
       .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 700px; }
       button, a, label, input, summary { touch-action: manipulation; }
@@ -128,7 +128,7 @@
         overflow: hidden;
         background-color: #ffffff;
         border: 2px solid #fcd34d;
-        box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.14);
       }
       .mobile-readable-figure img {
         display: block;
@@ -140,15 +140,15 @@
       .zoom-hint-badge {
         display: inline-flex;
         align-items: center;
-        gap: 0.25rem;
-        font-size: 11px;
+        gap: 0.3rem;
+        font-size: 12px;
         font-weight: 800;
         color: #78350f;
         background: #fef3c7;
-        border: 1px solid #f59e0b;
+        border: 1.5px solid #f59e0b;
         border-radius: 9999px;
-        padding: 0.2rem 0.65rem;
-        margin-top: 0.4rem;
+        padding: 0.3rem 0.85rem;
+        margin-top: 0.55rem;
       }
 
       /* 画像タップ拡大モーダル（ライトボックス） */
@@ -667,10 +667,10 @@
             </div>
         </section>
 
-        <!-- ② 直近の空き状況 ＆ LINE友だち追加特典 ＆ 選ばれる理由 -->
+        <!-- ② 直近の空き状況 ＆ LINE友だち追加特典 ＆ 選ばれる理由（画像・文字を大幅拡大） -->
         <section class="py-10 sm:py-14 bg-white border-b border-amber-100">
-            <div class="max-w-5xl mx-auto px-3 sm:px-4 space-y-12">
-                <div class="max-w-3xl mx-auto space-y-6">
+            <div class="max-w-5xl mx-auto px-2 sm:px-4 space-y-12">
+                <div class="max-w-3xl mx-auto px-1 sm:px-0 space-y-6">
                     <div class="bg-amber-50/50 rounded-2xl p-2.5 sm:p-5 shadow-sm border-2 border-amber-300 text-left">
                         <h2 class="font-extrabold text-amber-950 text-xs sm:text-base flex items-center gap-1.5 mb-2.5 pb-2 border-b border-amber-200 px-0.5">
                             <svg class="w-4 h-4 text-orange-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
@@ -730,23 +730,24 @@
                     </div>
                 </div>
 
-                <div id="why-chocomoka" class="space-y-10">
-                    <div class="text-center max-w-3xl mx-auto space-y-3">
-                        <span class="inline-block bg-amber-900 text-white text-[11px] sm:text-xs font-extrabold px-3.5 py-1 rounded-full shadow-sm">
+                <!-- ★画像・文字を大幅に拡大して飼い主様が見やすい仕様に強化 -->
+                <div id="why-chocomoka" class="space-y-6 sm:space-y-8">
+                    <div class="text-center max-w-4xl mx-auto px-2 space-y-3 sm:space-y-4">
+                        <span class="inline-block bg-amber-900 text-white text-xs sm:text-sm md:text-base font-extrabold px-4 sm:px-5 py-1.5 rounded-full shadow-sm tracking-wide">
                             Why Choose Choco &amp; Moka
                         </span>
-                        <h2 class="text-lg sm:text-3xl font-extrabold text-amber-950 leading-snug" data-i18n-html="why_h2">
-                            <span class="block mb-1.5">一般的なペットホテルと比べ、</span>
-                            <span class="inline-block gold-gradient-bg text-amber-950 px-4 sm:px-5 py-1 rounded-full border-2 border-yellow-300 shadow-md">チョコ＆モカが圧倒的に選ばれる理由</span>
+                        <h2 class="text-xl sm:text-3xl md:text-4xl font-extrabold text-amber-950 leading-snug" data-i18n-html="why_h2">
+                            <span class="block mb-2">一般的なペットホテルと比べ、</span>
+                            <span class="inline-block gold-gradient-bg text-amber-950 px-5 sm:px-7 py-1.5 rounded-full border-2 border-yellow-300 shadow-md">チョコ＆モカが圧倒的に選ばれる理由</span>
                         </h2>
-                        <p class="text-xs sm:text-base text-amber-950 font-extrabold leading-relaxed pt-1" data-i18n-html="why_sub">
+                        <p class="text-sm sm:text-lg md:text-xl text-amber-950 font-extrabold leading-relaxed pt-1" data-i18n-html="why_sub">
                             <span class="block">「ただ預かるだけ」のホテルとは根本から違う、</span>
                             <span class="block">小型犬専門トレーナー運営ならではの安心と成長環境</span>
                         </p>
                     </div>
 
-                    <!-- ★組み込み画像：chocomoka-pet-hotel-osaka-kisiwada-matubara-sakai.jpg（スマホ画面幅100%で文字までくっきり表示＋タップ拡大対応＋SEO完全記述） -->
-                    <div class="w-full max-w-xl mx-auto">
+                    <!-- ★大型表示コンテナ（max-w-3xl／スマホ幅いっぱい表示＋タップ全画面拡大対応） -->
+                    <div class="w-full max-w-3xl mx-auto">
                         <figure class="mobile-readable-figure">
                             <button type="button"
                                     onclick="openImgZoom(this.querySelector('img'))"
@@ -761,67 +762,13 @@
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='chocomoka_new_year.webp';">
                             </button>
-                            <figcaption class="bg-amber-100/90 text-amber-950 text-xs sm:text-sm font-bold text-center py-3 px-4 border-t border-amber-200 leading-relaxed" data-i18n="why_cap">
+                            <figcaption class="bg-amber-100/95 text-amber-950 text-sm sm:text-base md:text-lg font-extrabold text-center py-3.5 px-4 sm:px-6 border-t-2 border-amber-300 leading-relaxed" data-i18n="why_cap">
                                 ▲ 単なるお留守番ではなく、愛犬が成長できる『社会化』を育む特別なプレミアムステイをご提供！
                             </figcaption>
                         </figure>
                         <p class="text-center">
-                            <span class="zoom-hint-badge">🔍 画像をタップすると大きく拡大できます</span>
+                            <span class="zoom-hint-badge">🔍 画像をタップすると画面いっぱいに拡大できます</span>
                         </p>
-                    </div>
-
-                    <div id="promise" class="pt-4 space-y-6">
-                        <div class="text-center max-w-3xl mx-auto space-y-2.5">
-                            <span class="inline-block bg-amber-100 text-amber-900 text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full border border-amber-300 tracking-wide">
-                                Safety &amp; Quality
-                            </span>
-                            <h2 class="text-lg sm:text-3xl font-extrabold text-amber-950 leading-snug" data-i18n-html="promise_h2">
-                                <span class="block text-sm sm:text-lg text-orange-700 font-extrabold mb-1.5">大切なワンちゃんを安心して預けられる</span>
-                                <span>安心と成長を叶える 『7つの約束』 </span>
-                                <span class="inline-block gold-gradient-bg text-amber-950 px-3.5 py-0.5 rounded-full border border-yellow-300 shadow-sm align-middle">dogs first</span>
-                            </h2>
-                            <p class="text-xs sm:text-sm text-gray-700 font-bold" data-i18n="promise_sub">
-                                飼い主様と愛犬の安全・健康・心のケアを最優先（dogs first）に考えた7つの強み
-                            </p>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 01</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p1_t">🎓 小型犬専門の社会化・しつけトレーナー運営</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p1_d">愛犬の個性に寄り添い、楽しく社会化をサポート！犬の行動学に精通したプロトレーナーがボディランゲージやストレスサインを見逃さずお預かりします。</p>
-                            </div>
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 02</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p2_t">👑 1日3組限定・24時間スタッフ常駐</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p2_d">夜間も目が届く少人数制で、甘えん坊もシニア犬も安心！大手ホテルのような「夜間無人」は一切ありません。</p>
-                            </div>
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 03</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p3_t">🐾 日中は基本ケージフリーでストレスゼロ</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p3_d">のびのび遊んで、お昼寝も自由自在！狭いケージに閉じ込めっぱなしにせず、広々とした室内フリースペースで過ごします。</p>
-                            </div>
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 04</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p4_t">🛡️ 怖がりな小型犬も安心の受け入れ基準</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p4_d">攻撃性の高い犬を制限し、安全を徹底！小型犬専門だからこそ、怖がりな子や他の犬が苦手な子も安心してお過ごしいただけます。</p>
-                            </div>
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 05</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p5_t">✨ 徹底した衛生管理</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p5_d">24時間空調・脱臭機稼働、毎回の消毒を徹底！ワンちゃんがお帰りになるたび床・寝具・おもちゃまで除菌清掃を行い、清潔な空間を守っています。</p>
-                            </div>
-                            <div class="bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 06</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p6_t">💉 感染予防</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p6_d">狂犬病・5種混合ワクチン・ノミダニ予防必須で清潔！お預かり前の健康チェックも徹底し、いつでも安心・クリーンにふれあえる環境をお約束します。</p>
-                            </div>
-                            <div class="md:col-span-2 bg-amber-50/60 p-5 rounded-2xl border-2 border-amber-200 shadow-sm space-y-1.5">
-                                <span class="inline-block gold-gradient-bg text-amber-950 text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-yellow-300 shadow-sm">dogs first 07</span>
-                                <h3 class="text-sm sm:text-base font-extrabold text-amber-950" data-i18n="p7_t">📜 三井住友海上の賠償責任保険加入店＆第一種動物取扱業登録</h3>
-                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed font-medium" data-i18n="p7_d">万が一に備えた保険加入＆大阪府第5186ー2号正規事業者！責任を持って大切なご家族をお預かりします。</p>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="bg-gradient-to-r from-amber-100/80 to-orange-100/80 rounded-3xl p-5 sm:p-7 border border-amber-300 text-center max-w-3xl mx-auto space-y-3">
@@ -840,7 +787,7 @@
                 </div>
 
                 <!-- 3つの専門サービス -->
-                <div class="pt-4 border-t border-amber-100">
+                <div class="pt-4 border-t border-amber-100 px-1 sm:px-0">
                     <div class="text-center mb-6 sm:mb-8">
                         <span class="text-xs font-bold text-amber-600 uppercase">Our Services</span>
                         <h2 class="text-lg sm:text-2xl font-extrabold text-amber-950" data-i18n="srv_h2">堺市・高石市・和泉市・大阪狭山市・岸和田市、以外の市も対応 3つの専門サービス</h2>
@@ -1448,34 +1395,12 @@
             line_camp_badge: '🐾 Official LINE Account Friend Perks',
             line_camp_h3: '<span class="block">Not sure if your dog will adjust?</span><span class="block">Feel free to message us on LINE first!</span>',
             line_camp_desc: '24/7 inquiries for our 3-dogs/day availability & shuttle coverage✨<br class="hidden sm:inline"> Add us on LINE now to receive <strong class="text-emerald-800 underline decoration-amber-400 decoration-2">3 exclusive perks</strong>!',
-            line_b1_tag: 'Perk 01',
-            line_b1_t: '👑 The More You Visit, The More You Save! Special 10% OFF at 10 Visits & 20% OFF at 20 Visits✨',
-            line_b2_tag: 'Perk 02',
-            line_b2_t: '👑 Limited Offer! Special ¥500 OFF Coupon for 1st Stay, Socialization Class & Dog Kindergarten✨',
-            line_b3_tag: 'Perk 03',
-            line_b3_t: '👑 Special Gift for Your Beloved Dog When Visiting 5+ Times a Year✨',
             line_camp_lead: '▼ Tap to add in 10 seconds! Claim your special coupon now ▼',
             line_camp_btn: 'Add on LINE & Claim Your Special Coupon →',
             line_camp_note: '*100% Free to add • Free LINE voice call consultations also available',
-            why_h2: '<span class="block mb-1.5">Compared to ordinary pet hotels,</span><span class="inline-block gold-gradient-bg text-amber-950 px-4 sm:px-5 py-1 rounded-full border-2 border-yellow-300 shadow-md">Why CHOCO &amp; MOCA is Overwhelmingly Chosen</span>',
+            why_h2: '<span class="block mb-2">Compared to ordinary pet hotels,</span><span class="inline-block gold-gradient-bg text-amber-950 px-5 sm:px-7 py-1.5 rounded-full border-2 border-yellow-300 shadow-md">Why CHOCO &amp; MOCA is Overwhelmingly Chosen</span>',
             why_sub: '<span class="block">Fundamentally different from hotels that "just keep dogs"—</span><span class="block">peace of mind &amp; growth run by a small-dog trainer</span>',
             why_cap: '▲ Not just pet sitting—a special premium stay nurturing your dog\'s socialization!',
-            promise_h2: '<span class="block text-sm sm:text-lg text-orange-700 font-extrabold mb-1.5">Peace of Mind to Entrust Your Beloved Dog</span><span>7 Promises of Trust </span><span class="inline-block gold-gradient-bg text-amber-950 px-3.5 py-0.5 rounded-full border border-yellow-300 shadow-sm align-middle">dogs first</span>',
-            promise_sub: '7 core strengths prioritizing your dog\'s safety, health & emotional care (dogs first)',
-            p1_t: '🎓 Operated by a Certified Small-Dog Trainer & Owner',
-            p1_d: 'Our pro trainer reads canine body language and stress signals to nurture positive socialization during every stay.',
-            p2_t: '👑 Strictly 3 Dogs/Day × 24/7 Staff Supervision',
-            p2_d: 'Never left unattended overnight. With only 3 small dogs per day, staff stay right beside senior and shy dogs 24/7.',
-            p3_t: '🐾 Daytime Cage-Free Play for Zero Stress',
-            p3_d: 'Dogs spend the day playing and napping freely in our spacious indoor playroom with gentle small-dog friends.',
-            p4_t: '🛡️ Safe Admission Standards for Shy Small Dogs',
-            p4_d: 'Exclusively for small dogs with strict screening against aggression so timid dogs feel safe.',
-            p5_t: '✨ Thorough Hygiene Management (24/7 HVAC & Sanitization)',
-            p5_d: 'Air purifiers, deodorizers, and A/C run 24/7 to maintain fresh air and ideal temperature. Floors, bedding, and toys are thoroughly disinfected after every stay for a spotless environment even sensitive dogs can breathe easily in.',
-            p6_t: '💉 Strict Infection Prevention (Mandatory Vaccines & Flea/Tick Care)',
-            p6_d: 'Annual rabies vaccination, 5+ core vaccine certificate, and flea/tick/heartworm prevention are mandatory for all guests. Pre-stay health checks ensure a clean, worry-free space for every dog.',
-            p7_t: '📜 Liability Insurance Covered & Licensed Facility',
-            p7_d: 'Covered by Mitsui Sumitomo commercial liability insurance. As a licensed operator (Osaka Pref. Reg. No. 5186-2, Boarding), we care for your precious family member with full responsibility.',
             mid_cta_q: 'Not sure if your dog will adjust? Start with a LINE chat/call or initial consultation!',
             mid_cta_line: '📱 Consult via Free LINE Call or Chat',
             mid_cta_btn1: '✨ Book 1st Consultation & Check Availability',
@@ -1880,6 +1805,3 @@
     </script>
 </body>
 </html>
-```[cite: 1, 2]
-
-このまま `index.html` として上書き保存し、同じディレクトリに `chocomoka-pet-hotel-osaka-kisiwada-matubara-sakai.jpg` を配置すればそのまま動作します。他にも `school.html` や `sitter.html` などへの同様の最適化が必要でしたらお申し付けください。
