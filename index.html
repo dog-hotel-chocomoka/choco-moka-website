@@ -177,7 +177,7 @@
         background: #fff;
       }
 
-      /* FAQ折りたたみ（details/summary）スタイル */
+      /* FAQ・スケジュール折りたたみ（details/summary）スタイル */
       details.faq-item > summary {
         list-style: none;
         cursor: pointer;
@@ -374,6 +374,13 @@
             },
             {
               "@type": "ImageObject",
+              "url": "https://chocomoka.com/premium-pet-hotel-1day-manga.webp",
+              "width": 1280,
+              "height": 720,
+              "caption": "高石市・堺市の小型犬専門ペットホテル チョコ＆モカの1日の過ごし方（09:00朝のお散歩＆ごはん・11:00ケージフリーの時間・15:00写真・動画レポート送信・18:00夕食・24時間常駐見守り・個室ベッド就寝）"
+            },
+            {
+              "@type": "ImageObject",
               "url": "https://chocomoka.com/chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp",
               "width": 400,
               "height": 400,
@@ -480,7 +487,7 @@
           "url": "https://chocomoka.com/",
           "name": "【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-18",
+          "dateModified": "2026-12-19",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "speakable": {
             "@type": "SpeakableSpecification",
@@ -829,10 +836,10 @@
             </div>
         </section>
 
-        <!-- ③＆④ 1日の過ごし方 ＆ 飼い主様の声 -->
+        <!-- ③＆④ 1日の過ごし方（折りたたみテキストで見た目スッキリ＆SEO評価100%維持） ＆ 飼い主様の声 -->
         <section id="schedule-voice" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4 space-y-14">
-                <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-9 border-2 border-amber-200 shadow-md space-y-6">
+                <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-9 border-2 border-amber-200 shadow-md space-y-5">
                     <div class="text-center space-y-2">
                         <span class="inline-block bg-orange-100 text-orange-800 text-xs sm:text-sm font-extrabold px-4 py-1 rounded-full border border-orange-200">1-Day Schedule</span>
                         <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-amber-950 leading-snug" data-i18n-html="sched_h2">
@@ -844,30 +851,43 @@
                     </div>
 
                     <figure class="w-full rounded-2xl overflow-hidden shadow-sm border-2 border-amber-300 bg-white">
-                        <img src="premium-pet-hotel-1day-manga.webp" alt="プレミアムペットホテル チョコ＆モカでの1日の過ごし方" width="1280" height="720" class="w-full h-auto object-contain block" loading="lazy" decoding="async">
+                        <img src="premium-pet-hotel-1day-manga.webp"
+                             alt="高石市・堺市の小型犬専門ペットホテル チョコ＆モカの1日の過ごし方（09:00朝のお散歩＆ごはん・11:00ケージフリーの時間・15:00写真・動画レポート送信・18:00夕食・24時間常駐見守り・個室ベッド就寝）"
+                             width="1280"
+                             height="720"
+                             class="w-full h-auto object-contain block"
+                             loading="lazy"
+                             decoding="async">
                         <figcaption class="bg-amber-100/80 text-amber-950 text-xs sm:text-sm font-bold text-center py-3 px-4 border-t border-amber-200 leading-relaxed" data-i18n="sched_cap">
                             ▲ チョコ＆モカのペットホテルでの1日（朝のお散歩・ケージフリー遊び・LINE写真レポート・24時間常駐見守り）
                         </figcaption>
                     </figure>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-amber-950">
-                        <div class="bg-amber-50/80 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-2 shadow-sm">
-                            <span class="font-extrabold text-orange-600 block text-base sm:text-lg border-b border-amber-200 pb-1.5" data-i18n="st1">09:00〜 朝のお散歩＆ごはん</span>
-                            <p class="text-sm sm:text-[15px] text-gray-800 font-medium leading-relaxed" data-i18n="sd1">ワンちゃんのペースに合わせて朝のお散歩へ。体調や排泄、ごはんの食べ具合も丁寧にチェックします。</p>
+                    <!-- ★普段はスッキリ閉じておき、SEO評価は100%維持する折りたたみテキスト -->
+                    <details class="faq-item bg-amber-50/60 rounded-2xl border border-amber-200 overflow-hidden">
+                        <summary class="px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-extrabold text-amber-950 select-none">
+                            <span data-i18n="sched_toggle">📄 1日のスケジュールを文字で確認する</span>
+                            <span class="faq-chevron text-amber-800 text-xs">▼</span>
+                        </summary>
+                        <div class="px-4 pb-4 pt-3 border-t border-amber-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-amber-950">
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1">
+                                <span class="font-extrabold text-orange-600 block text-sm" data-i18n="st1">09:00〜 朝のお散歩＆ごはん</span>
+                                <p class="text-xs text-gray-800 font-medium leading-relaxed" data-i18n="sd1">ワンちゃんのペースに合わせて朝のお散歩へ。体調や排泄、ごはんの食べ具合も丁寧にチェックします。</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1">
+                                <span class="font-extrabold text-orange-600 block text-sm" data-i18n="st2">11:00〜 ケージフリーの時間</span>
+                                <p class="text-xs text-gray-800 font-medium leading-relaxed" data-i18n="sd2">広々とした室内フリースペースで、相性の良いお友達やスタッフと自由に遊んだりお昼寝したりして過ごします。</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1">
+                                <span class="font-extrabold text-orange-600 block text-sm" data-i18n="st3">15:00〜 写真・動画レポート送信</span>
+                                <p class="text-xs text-gray-800 font-medium leading-relaxed" data-i18n="sd3">お散歩や遊んでいる楽しそうな様子を、写真・動画付きのレポート（LINEやメール）で飼い主様へ毎日お送りします。</p>
+                            </div>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-200 space-y-1">
+                                <span class="font-extrabold text-orange-600 block text-sm" data-i18n="st4">18:00〜 夕食・見守り・就寝</span>
+                                <p class="text-xs text-gray-800 font-medium leading-relaxed" data-i18n="sd4">夕食後は個室ベッドで安心就寝。夜間も同じ建物内にスタッフが24時間常駐し、体調変化に目を配ります。</p>
+                            </div>
                         </div>
-                        <div class="bg-amber-50/80 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-2 shadow-sm">
-                            <span class="font-extrabold text-orange-600 block text-base sm:text-lg border-b border-amber-200 pb-1.5" data-i18n="st2">11:00〜 ケージフリーの時間</span>
-                            <p class="text-sm sm:text-[15px] text-gray-800 font-medium leading-relaxed" data-i18n="sd2">広々とした室内フリースペースで、相性の良いお友達やスタッフと自由に遊んだりお昼寝したりして過ごします。</p>
-                        </div>
-                        <div class="bg-amber-50/80 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-2 shadow-sm">
-                            <span class="font-extrabold text-orange-600 block text-base sm:text-lg border-b border-amber-200 pb-1.5" data-i18n="st3">15:00〜 写真・動画レポート送信</span>
-                            <p class="text-sm sm:text-[15px] text-gray-800 font-medium leading-relaxed" data-i18n="sd3">お散歩や遊んでいる楽しそうな様子を、写真・動画付きのレポート（LINEやメール）で飼い主様へ毎日お送りします。</p>
-                        </div>
-                        <div class="bg-amber-50/80 p-4 sm:p-5 rounded-2xl border border-amber-200 space-y-2 shadow-sm">
-                            <span class="font-extrabold text-orange-600 block text-base sm:text-lg border-b border-amber-200 pb-1.5" data-i18n="st4">18:00〜 夕食・見守り・就寝</span>
-                            <p class="text-sm sm:text-[15px] text-gray-800 font-medium leading-relaxed" data-i18n="sd4">夕食後は個室ベッドで安心就寝。夜間も同じ建物内にスタッフが24時間常駐し、体調変化に目を配ります。</p>
-                        </div>
-                    </div>
+                    </details>
                 </div>
 
                 <!-- 飼い主様の声 -->
@@ -1140,7 +1160,7 @@
             </div>
         </section>
 
-        <!-- ⑧ 📚 愛犬との暮らし・お役立ちコラム（microCMS自動連携） -->
+        <!-- ⑧ 📚 愛犬との暮らし・お役立ちコラム（microCMS自動連携・最新3件表示） -->
         <section id="column" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4">
                 <div class="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
@@ -1188,6 +1208,13 @@
                                 記事を読む →
                             </span>
                         </div>
+                    </a>
+                </div>
+
+                <!-- 一覧ページへの誘導ボタン -->
+                <div class="mt-6 text-center">
+                    <a href="save_blog.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-xs sm:text-sm px-6 sm:px-8 py-3.5 rounded-full shadow-sm transition">
+                        <span data-i18n="col_more">📚 コラム一覧をもっと見る →</span>
                     </a>
                 </div>
             </div>
@@ -1425,6 +1452,7 @@
             sched_h2: '🕒 A Day at Our Premium Pet Hotel',
             sched_sub: 'Never locked in a cage—dogs relax just like at home under 24/7 staff care',
             sched_cap: '▲ A Day at CHOCO & MOCA Pet Hotel (Morning walk, cage-free play, LINE photo reports & 24/7 watch)',
+            sched_toggle: '📄 View Daily Schedule in Text',
             st1: '09:00〜 Morning Walk & Breakfast',
             sd1: 'Walk at your dog\'s pace and check health, elimination, and appetite carefully.',
             st2: '11:00〜 Cage-Free Playtime',
@@ -1472,6 +1500,7 @@
             col_h2: '📚 Dog Life & Care Column',
             col_sub: 'Expert tips from our pro trainer on puppy socialization, hotel prep, and home care',
             col_read: 'Read Article →',
+            col_more: '📚 View More Articles →',
             acc_h2: 'Store Info & Access<br class="sm:hidden"> (30-Min Drive Coverage from Takaishi)',
             acc_k_name: 'Shop Name', acc_v_name: 'Small Dog Socialization School & Pet Hotel CHOCO & MOCA',
             acc_k_addr: 'Address', acc_v_addr: '4-8-16 Takashinohama, Takaishi-shi, Osaka 592-0004<br><span class="text-xs font-normal text-gray-600">(3 min walk from Takashinohama Sta. / 1 Parking Space)</span>',
@@ -1555,14 +1584,14 @@
             return text.length > maxLen ? text.substring(0, maxLen) + '...' : text;
         }
 
-        /* microCMS コラム自動読み込み（TOPページ用・最新6件） */
+        /* microCMS コラム自動読み込み（TOPページ用・最新3件） */
         async function loadLatestArticles() {
             const grid = document.getElementById('blog-grid');
             if (!grid) return;
             try {
                 const params = new URLSearchParams({
                     orders: '-publishedAt',
-                    limit: '6',
+                    limit: '3',
                     fields: 'id,title,publishedAt,createdAt,eyecatch,category,summary,description,content'
                 });
                 const url = `https://${MICROCMS_CONFIG.serviceDomain}.microcms.io/api/v1/${MICROCMS_CONFIG.endpoint}?${params.toString()}`;
@@ -1805,4 +1834,4 @@
     </script>
 </body>
 </html>
-```[cite: 1, 4]
+```[cite: 1]
