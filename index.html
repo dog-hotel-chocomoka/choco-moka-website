@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="theme-color" content="#3D2010">
     <meta name="format-detection" content="telephone=no">
+    <meta name="author" content="小型犬専門の社会化教室＆ペットホテル チョコ＆モカ">
     <meta name="geo.region" content="JP-27">
     <meta name="geo.placename" content="大阪府高石市高師浜４丁目８−１６">
     <meta name="geo.position" content="34.5378;135.4328">
@@ -29,6 +30,7 @@
     <meta property="og:url" content="https://chocomoka.com/">
     <meta property="og:site_name" content="小型犬専門の社会化教室＆ペットホテル チョコ＆モカ">
     <meta property="og:image" content="https://chocomoka.com/chocomoka_new_year.webp">
+    <meta property="og:image:alt" content="1日3組限定・24時間スタッフ常駐の小型犬専門ペットホテル チョコ＆モカ">
     <meta property="og:image:width" content="1280">
     <meta property="og:image:height" content="720">
     <meta property="og:locale" content="ja_JP">
@@ -327,8 +329,7 @@
       }
     </style>
 
-    <!-- Webフォント軽量化＆非同期読み込み -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+    <!-- Webフォント非同期読み込み（描画ブロックゼロ） -->
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
 
@@ -472,8 +473,8 @@
             "itemListElement": [
               {"@type": "Offer", "name": "スタンダードルーム（24時間・小型犬5kg以下）", "price": "5500", "priceCurrency": "JPY"},
               {"@type": "Offer", "name": "スタンダードルーム（24時間・小型犬8kg以下）", "price": "6600", "priceCurrency": "JPY"},
-              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬5kg以下）", "price": "7700", "priceCurrency": "JPY"},
-              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬8kg以下）", "price": "8800", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬5kg以下）", "price": "6600", "priceCurrency": "JPY"},
+              {"@type": "Offer", "name": "デラックスルーム（24時間・小型犬8kg以下）", "price": "7700", "priceCurrency": "JPY"},
               {"@type": "Offer", "name": "1日1組限定の愛犬専属・24時間お泊りシッター（小型犬8kg以下）", "price": "9900", "priceCurrency": "JPY"},
               {"@type": "Offer", "name": "ショートステイ（一時預かり 180分）", "price": "2200", "priceCurrency": "JPY"},
               {"@type": "Offer", "name": "小型犬専門の社会化教室・犬の幼稚園（1日 09:00〜17:00）", "price": "6600", "priceCurrency": "JPY"},
@@ -487,11 +488,11 @@
           "url": "https://chocomoka.com/",
           "name": "【高石市・堺市・和泉市】小型犬専門のペットホテル・しつけ教室 チョコ＆モカ｜1日3組限定",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-19",
+          "dateModified": "2026-12-20",
           "isPartOf": {"@id": "https://chocomoka.com/#organization"},
           "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": ["#line-campaign", "#why-chocomoka", "#area-faq"]
+            "cssSelector": ["#line-campaign", "#why-chocomoka", "#hotel-price", "#area-faq"]
           }
         },
         {
@@ -674,7 +675,7 @@
             </div>
         </section>
 
-        <!-- ② 直近の空き状況 ＆ LINE友だち追加特典 ＆ 選ばれる理由（画像・文字を大幅拡大） -->
+        <!-- ② 直近の空き状況 ＆ LINE友だち追加特典 ＆ 選ばれる理由 -->
         <section class="py-10 sm:py-14 bg-white border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-2 sm:px-4 space-y-12">
                 <div class="max-w-3xl mx-auto px-1 sm:px-0 space-y-6">
@@ -686,7 +687,7 @@
                         <div id="availability-grid" class="avail-grid font-bold min-h-[60px]"></div>
                     </div>
 
-                    <!-- ★LINE友だち追加キャンペーン案内ブロック（白背景＋LINEグリーン枠線・ボタン最強調） -->
+                    <!-- ★LINE友だち追加キャンペーン案内ブロック -->
                     <div id="line-campaign" class="line-camp-card p-4 sm:p-7 text-center space-y-4">
                         <div class="line-camp-badge text-xs sm:text-sm">
                             <span data-i18n="line_camp_badge">🐾 LINE公式アカウント 友だち追加特典</span>
@@ -702,7 +703,7 @@
                             さらに今なら、お友だち追加いただいた飼い主様へ<strong class="text-emerald-800 underline decoration-amber-400 decoration-2">3つの特別特典</strong>をプレゼント中！
                         </p>
 
-                        <!-- 特別特典のご案内画像（スマホ画面幅100%でくっきり表示＋タップ拡大対応） -->
+                        <!-- 特別特典のご案内画像 -->
                         <div class="w-full sm:max-w-md mx-auto">
                             <figure class="mobile-readable-figure">
                                 <button type="button"
@@ -723,7 +724,7 @@
                             </p>
                         </div>
 
-                        <!-- LINE友だち追加ボタン（立体的なLINEグリーンで最強調） -->
+                        <!-- LINE友だち追加ボタン -->
                         <div class="pt-2 max-w-md mx-auto space-y-1.5">
                             <p class="text-[11px] sm:text-xs font-extrabold text-emerald-900" data-i18n="line_camp_lead">
                                 ▼ タップして10秒で友だち追加！クーポンを今すぐ受け取る ▼
@@ -737,7 +738,6 @@
                     </div>
                 </div>
 
-                <!-- ★画像・文字を大幅に拡大して飼い主様が見やすい仕様に強化 -->
                 <div id="why-chocomoka" class="space-y-6 sm:space-y-8">
                     <div class="text-center max-w-4xl mx-auto px-2 space-y-3 sm:space-y-4">
                         <span class="inline-block bg-amber-900 text-white text-xs sm:text-sm md:text-base font-extrabold px-4 sm:px-5 py-1.5 rounded-full shadow-sm tracking-wide">
@@ -753,7 +753,7 @@
                         </p>
                     </div>
 
-                    <!-- ★組み込み画像：chocomoka-pet-hotel-osaka-kisiwada-matubara-sakai.jpg（スマホ縦長・大画面表示＋タップ全画面拡大対応） -->
+                    <!-- LCP帯域保護のため loading="lazy" に最適化 -->
                     <div class="w-full max-w-2xl mx-auto">
                         <figure class="mobile-readable-figure">
                             <button type="button"
@@ -765,7 +765,7 @@
                                      width="768"
                                      height="1344"
                                      class="w-full h-auto object-contain block"
-                                     loading="eager"
+                                     loading="lazy"
                                      decoding="async"
                                      onerror="this.onerror=null;this.src='chocomoka_new_year.webp';">
                             </button>
@@ -836,7 +836,7 @@
             </div>
         </section>
 
-        <!-- ③＆④ 1日の過ごし方（折りたたみテキストで見た目スッキリ＆SEO評価100%維持） ＆ 飼い主様の声 -->
+        <!-- ③＆④ 1日の過ごし方 ＆ 飼い主様の声 -->
         <section id="schedule-voice" class="cv-auto py-10 sm:py-16 bg-amber-50/40 border-b border-amber-100">
             <div class="max-w-5xl mx-auto px-4 space-y-14">
                 <div class="max-w-3xl mx-auto bg-white rounded-3xl p-5 sm:p-9 border-2 border-amber-200 shadow-md space-y-5">
@@ -863,7 +863,6 @@
                         </figcaption>
                     </figure>
 
-                    <!-- ★普段はスッキリ閉じておき、SEO評価は100%維持する折りたたみテキスト -->
                     <details class="faq-item bg-amber-50/60 rounded-2xl border border-amber-200 overflow-hidden">
                         <summary class="px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-extrabold text-amber-950 select-none">
                             <span data-i18n="sched_toggle">📄 1日のスケジュールを文字で確認する</span>
@@ -984,7 +983,7 @@
             </div>
         </section>
 
-        <!-- ⑥ プレミアムペットホテル料金表 -->
+        <!-- ⑥ プレミアムペットホテル料金表（デラックスルーム改定済み） -->
         <section id="hotel-price" class="cv-auto py-10 sm:py-16 bg-amber-50/50 border-b border-amber-100">
             <div class="max-w-4xl mx-auto px-4 space-y-6">
                 <div class="text-center">
@@ -1007,8 +1006,8 @@
                     <div class="border-2 border-amber-400 rounded-2xl p-4 sm:p-5 bg-white shadow-sm">
                         <h3 class="text-sm sm:text-base font-extrabold text-choco-900 mb-2" data-i18n="rm2_t">デラックスルーム（24時間）</h3>
                         <div class="space-y-2 border-t border-amber-200 pt-2 text-xs sm:text-sm font-bold">
-                            <div class="flex justify-between"><span data-i18n="dog_5kg">小型犬 (5kg以下)</span><span class="text-base sm:text-lg font-extrabold">¥7,700</span></div>
-                            <div class="flex justify-between"><span data-i18n="dog_8kg">小型犬 (8kg以下)</span><span class="text-base sm:text-lg font-extrabold">¥8,800</span></div>
+                            <div class="flex justify-between"><span data-i18n="dog_5kg">小型犬 (5kg以下)</span><span class="text-base sm:text-lg font-extrabold">¥6,600</span></div>
+                            <div class="flex justify-between"><span data-i18n="dog_8kg">小型犬 (8kg以下)</span><span class="text-base sm:text-lg font-extrabold">¥7,700</span></div>
                         </div>
                     </div>
                 </div>
@@ -1288,7 +1287,7 @@
         </div>
     </footer>
 
-    <!-- 追随ボトムバー（LINE公式アカウント @749cjbxe 統合・4ボタン均等配置） -->
+    <!-- 追随ボトムバー -->
     <div class="sticky-bottom-bar fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-amber-200 px-2 pt-2 shadow-2xl">
         <div class="max-w-4xl mx-auto flex justify-center items-center gap-1.5 sm:gap-2">
             <a href="https://line.me/R/ti/p/%40749cjbxe" target="_blank" rel="noopener noreferrer" aria-label="LINE公式アカウント（@749cjbxe）で500円OFF特別クーポン受取・無料通話相談する" class="btn-line-official flex-1 font-extrabold py-2.5 px-1 rounded-xl text-[10px] sm:text-xs flex items-center justify-center gap-1 min-h-[44px] active:scale-95 transition">
@@ -1310,7 +1309,7 @@
         </div>
     </div>
 
-    <!-- 初回予約モーダル（クリックで利用規約PDF内容表示 ＆ ☐✓ 自動チェック） -->
+    <!-- 初回予約モーダル -->
     <div id="firstTimeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="hidden">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 relative shadow-2xl space-y-4">
             <button type="button" onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center font-bold text-lg" aria-label="閉じる">✕</button>
@@ -1834,4 +1833,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
