@@ -25,14 +25,15 @@
     <link rel="icon" href="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp" type="image/webp">
     <link rel="apple-touch-icon" href="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp">
 
-    <!-- 最優先CSS＆LCP（最大視覚コンテンツ）最速読み込み＆外部ドメイン事前接続確立 -->
+    <!-- 最優先CSS＆LCP（最大視覚コンテンツ）最速読み込み＆外部ドメイン・Googleマップ事前接続確立 -->
     <link rel="stylesheet" href="style.min.css">
     <link rel="preload" as="image" href="dog-training-puppy-kindergarten-sakai-takaishi-izumi-chocomoka.webp" fetchpriority="high">
     <link rel="preload" as="image" href="chocomoka-pet-hotel-dog-training-takaishi-sakai-logo.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://maps.google.com">
-    <link rel="dns-prefetch" href="https://maps.googleapis.com">
+    <link rel="preconnect" href="https://maps.google.com" crossorigin>
+    <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+    <link rel="dns-prefetch" href="https://maps.gstatic.com">
     <link rel="dns-prefetch" href="https://chocomoka.microcms.io">
     <link rel="dns-prefetch" href="https://line.me">
     <link rel="prefetch" href="index.html" as="document">
@@ -445,10 +446,10 @@
             },
             {
               "@type": "ImageObject",
-              "url": "https://chocomoka.com/small-dog-training-stay-lesson-takaishi-sakai-izumi-chocomoka.jpg",
-              "width": 1200,
-              "height": 675,
-              "caption": "ドッグトレーナー兼オーナー 齋藤 健太郎による小型犬のSTAYレッスン"
+              "url": "https://chocomoka.com/dog-trainer-sakai-takaishi-izumi-chocomoka-kentaro.webp",
+              "width": 800,
+              "height": 800,
+              "caption": "笑顔でチワワを抱っこするドッグトレーナー兼オーナー 齋藤 健太郎"
             },
             {
               "@type": "ImageObject",
@@ -680,7 +681,7 @@
           "url": "https://chocomoka.com/school.html",
           "name": "【高石市・堺市・和泉市】小型犬専門のしつけ教室・犬の幼稚園・パピーパーティー｜チョコ＆モカ",
           "inLanguage": ["ja", "en"],
-          "dateModified": "2026-12-24",
+          "dateModified": "2026-12-25",
           "isPartOf": {"@id": "https://chocomoka.com/#website"},
           "about": {"@id": "https://chocomoka.com/#organization"},
           "mainEntity": {"@id": "https://chocomoka.com/school.html#service"},
@@ -866,9 +867,9 @@
             </div>
         </section>
 
-        <!-- ② ドッグトレーナー兼オーナー紹介（画像をカード横幅いっぱいまで最大化・余白ゼロ） -->
+        <!-- ② ドッグトレーナー兼オーナー紹介（インラインstyleで確実にサイズ・配置を固定） -->
         <section id="trainer-profile" class="cv-auto py-7 sm:py-14 bg-emerald-50/30 border-b border-emerald-100">
-            <div class="max-w-4xl mx-auto px-3 sm:px-4">
+            <div class="max-w-4xl mx-auto px-4">
                 <div class="text-center mb-4 sm:mb-7">
                     <span class="bg-emerald-100 text-emerald-900 text-[10px] sm:text-xs font-bold px-3.5 py-1 rounded-full border border-emerald-300 uppercase tracking-wider">
                         Trainer &amp; Owner Profile
@@ -879,19 +880,20 @@
                     </h2>
                 </div>
 
-                <!-- overflow-hidden とし、画像をカードの左右・上端いっぱい（100%幅）に拡大 -->
-                <div class="bg-white rounded-3xl border-2 border-emerald-200 shadow-md overflow-hidden">
-                    <div class="w-full aspect-video bg-emerald-50">
-                        <img src="small-dog-training-stay-lesson-takaishi-sakai-izumi-chocomoka.jpg"
-                             alt="ドッグトレーナー兼オーナー 齋藤 健太郎が小型犬たちにSTAYのレッスンを行う様子"
-                             width="1200"
-                             height="675"
-                             class="w-full h-full object-cover object-center block"
+                <div class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-emerald-200 shadow-md flex flex-col md:flex-row items-center gap-5 sm:gap-7">
+                    <!-- 確実にコンパクト＆正方形で表示（style.min.css未収録の任意クラスを排除） -->
+                    <div class="rounded-2xl overflow-hidden border-2 border-emerald-300 shadow-sm shrink-0 bg-emerald-50 mx-auto md:mx-0" style="width: 100%; max-width: 240px; aspect-ratio: 1 / 1;">
+                        <img src="dog-trainer-sakai-takaishi-izumi-chocomoka-kentaro.webp"
+                             alt="笑顔でチワワを抱っこするドッグトレーナー兼オーナー 齋藤 健太郎"
+                             width="800"
+                             height="800"
+                             class="w-full h-full object-cover object-top block"
                              loading="lazy"
-                             decoding="async">
+                             decoding="async"
+                             onerror="this.onerror=null; this.src='kentaro.jpg';">
                     </div>
 
-                    <div class="p-5 sm:p-8 space-y-2.5 text-left">
+                    <div class="w-full flex-1 min-w-0 space-y-2.5 text-left">
                         <div class="space-y-0.5">
                             <span class="inline-block bg-emerald-800 text-white text-[10px] sm:text-[11px] font-extrabold px-3 py-0.5 rounded-full" data-i18n="trainer_badge">
                                 1日3組限定の犬のしつけ教室・幼稚園 チョコ＆モカ
@@ -1068,10 +1070,17 @@
                             <p class="text-2xl font-extrabold text-emerald-800" data-i18n-html="card1_price">¥6,600 <span class="text-xs font-bold text-gray-600">/ 1日（09:00〜17:00・税込）</span></p>
                             <p class="text-xs text-gray-700 leading-relaxed font-medium" data-i18n="card1_desc">他の小型犬やスタッフとの触れ合い・音や環境慣れ・クレートトレーニング・基本マナーを日中の滞在を通して楽しく身につけます。</p>
 
-                            <!-- small-dog-kindergarten-socialization-school-takaishi-sakai-izumi-chocomoka.jpg（余白ゼロ object-cover） -->
+                            <!-- small-dog-kindergarten-socialization-school-takaishi-sakai-izumi-chocomoka.jpg（余白ゼロ object-cover・自動フォールバック付き） -->
                             <figure class="rounded-xl overflow-hidden border border-emerald-300 bg-white shadow-sm">
                                 <div class="aspect-video w-full">
-                                    <img src="small-dog-kindergarten-socialization-school-takaishi-sakai-izumi-chocomoka.jpg" alt="1日お預かり社会化教室（犬の幼稚園）でドッグトレーナー兼オーナー 齋藤 健太郎が3頭の小型犬とアイコンタクト＆社会化トレーニングを行う様子" width="1200" height="675" class="w-full h-full object-cover object-center block" loading="lazy" decoding="async">
+                                    <img src="small-dog-kindergarten-socialization-school-takaishi-sakai-izumi-chocomoka.jpg"
+                                         alt="1日お預かり社会化教室（犬の幼稚園）でドッグトレーナー兼オーナー 齋藤 健太郎が3頭の小型犬とアイコンタクト＆社会化トレーニングを行う様子"
+                                         width="1200"
+                                         height="675"
+                                         class="w-full h-full object-cover object-center block"
+                                         loading="lazy"
+                                         decoding="async"
+                                         onerror="this.onerror=null; this.src='small-dog-kindergarten-socialization-school-takaishi-sakai-izumi-chocomoka.webp';">
                                 </div>
                                 <figcaption class="bg-emerald-100/80 text-emerald-950 text-[11px] font-bold text-center py-1 px-2 border-t border-emerald-200" data-i18n="card1_cap">
                                     ▲ 1日3組限定で1頭ずつ楽しくアイコンタクト＆社会化トレーニング
@@ -1370,25 +1379,14 @@
             </div>
         </section>
 
-        <!-- ⑧ 店舗情報・アクセス（NAP・動物取扱業W登録・Googleクチコミ ★5.0 (5) バッジ完備） -->
+        <!-- ⑧ 店舗情報・アクセス（NAP・動物取扱業W登録完全一致・高速マウントGoogleマップ） -->
         <section id="access" class="cv-auto py-7 sm:py-12 bg-white border-b border-emerald-100">
             <div class="max-w-5xl mx-auto px-4">
-                <div class="text-center mb-4 sm:mb-6 space-y-2">
+                <div class="text-center mb-4 sm:mb-6">
                     <span class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full">Google Maps &amp; Access</span>
                     <h2 class="text-lg sm:text-2xl font-extrabold text-amber-950 mt-1.5 leading-snug" data-i18n-html="acc_h2">
                         店舗情報・アクセス<br class="sm:hidden">（高石市から車約30分圏内対応）
                     </h2>
-                    <!-- スマホでも確実に表示されるGoogleクチコミカード（マップ欄のみ表示） -->
-                    <div class="flex justify-center pt-0.5">
-                        <a href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E5%9E%8B%E7%8A%AC%E5%B0%82%E9%96%80%E3%81%AE%E7%A4%BE%E4%BC%9A%E5%8C%96%E6%95%99%E5%AE%A4%EF%BC%86%E3%83%9A%E3%83%83%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB+%E3%83%81%E3%83%A7%E3%82%B3%EF%BC%86%E3%83%A2%E3%82%AB+%E3%80%92592-0004+%E5%A4%A7%E9%98%AA%E5%BA%9C%E9%AB%98%E7%9F%B3%E5%B8%82%E9%AB%98%E5%B8%AB%E6%B5%9C%EF%BC%94%E4%B8%81%E7%9B%AE%EF%BC%98%E2%88%92%EF%BC%91%EF%BC%96"
-                           target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-2 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 rounded-full px-4 py-1.5 shadow-sm transition active:scale-95">
-                            <span class="text-xs font-extrabold text-amber-950" data-i18n="g_review_label">Googleクチコミ</span>
-                            <span class="text-amber-500 text-sm tracking-tight leading-none" aria-hidden="true">★★★★★</span>
-                            <span class="text-sm font-extrabold text-gray-900 leading-none">5.0</span>
-                            <span class="text-xs font-bold text-gray-600 leading-none">(5)</span>
-                        </a>
-                    </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
                     <div id="access-info-card" class="bg-amber-50/40 p-4 sm:p-5 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between" itemscope itemtype="https://schema.org/LocalBusiness">
@@ -1581,12 +1579,12 @@
                         <p class="font-bold text-red-700">ペットホテル・一時預かり・しつけ教室＆犬の幼稚園の料金には、散歩は含まれていません。散歩をご利用の際は、(別途￥1,100税込)必要です。</p>
                         <p class="font-medium">お支払い方法について、利用者からのお支払い方法の申告(指定)がない場合、当店は利用者が事前登録しているクレジットカード会社に、請求できることに同意するものとする。</p>
                     </div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第4条（緊急時の対応と医療措置）</h4><p>体調不良・ケガ等緊急時は指定または近隣動物病院へ搬送し、発生した医療費・通院費・救急対応費（60分毎に税込2,200円）は利用者負担となります。受託中は善管注意義務をもって安全管理に努めます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第5条（免責事項および損害賠償の範囲）</h4><p>天災地変・特異体質や持病の急変等、当店に故意または重過失がない事由を除き、重大な過失時は加入の事業賠償責任保険補償限度額および直接の獣医師治療費相当額を上限として賠償します。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第6条（お迎えの遅延および長期不通時の措置）</h4><p>お迎え遅延時は速やかにSMSにてご連絡ください。事前連絡なく3日以上不通の場合は関係法令に基づき対処いたします。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第7条（キャンセル・遅刻規約）</h4><p>変更・キャンセルは予約サイトまたはSMS（070-9440-8118）にて受付。前日13:00まで無料／13:00〜19:00は50%／19:00以降・当日は100%。10分以上の遅刻は必ずSMSでご連絡ください。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第8条（鍵の取扱い）</h4><p>鍵のお預かり・返却は対面手渡しを基本とし、必要に応じて鍵受け取り・受け渡しサービス（各税込1,650円）をご利用いただけます。</p></div>
-                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第9条（個人情報・本人確認書類の取扱い）</h4><p>取得した個人情報および本人確認書類の写しは厳重に施錠保管し、サービス運営・緊急連絡目的にのみ利用いたします。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第4条（緊急時の対応と医療措置）</h4><p>体調不良・ケガ等緊急時は指定または近隣動物病院へ搬送し、発生した医療費・通院費・救急対応費（60分毎に税込2,200円）は利用者負担となります。受託中は善管注意義務をもって安全管理に努めます。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第5条（免責事項および損害賠償の範囲）</h4><p>天災地変・特異体質や持病の急変等、当店に故意または重過失がない事由を除き、重大な過失時は加入の事業賠償責任保険補償限度額および直接の獣医師治療費相当額を上限として賠償します。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第6条（お迎えの遅延および長期不通時の措置）</h4><p>お迎え遅延時は速やかにSMSにてご連絡ください。事前連絡なく3日以上不通の場合は関係法令に基づき対処いたします。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第7条（キャンセル・遅刻規約）</h4><p>変更・キャンセルは予約サイトまたはSMS（070-9440-8118）にて受付。前日13:00まで無料／13:00〜19:00は50%／19:00以降・当日は100%。10分以上の遅刻は必ずSMSでご連絡ください。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第8条（鍵の取扱い）</h4><p>鍵のお預かり・返却は対面手渡しを基本とし、必要に応じて鍵受け取り・受け渡しサービス（各税込1,650円）をご利用いただけます。</p></div>
+                    <div class="bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200 space-y-1.5"><h4 class="font-extrabold text-emerald-950 text-sm">■ 第9条（個人情報・本人確認書類の取扱い）</h4><p>取得した個人情報および本人確認書類の写しは厳重に施錠保管し、サービス運営・緊急連絡目的にのみ利用いたします。</p></div>
                 </div>
 
                 <div class="p-3.5 sm:p-4 bg-emerald-50 border-t border-emerald-200 flex flex-col sm:flex-row gap-2 shrink-0">
@@ -1670,7 +1668,7 @@
             });
         })();
 
-        /* ワンクリック英語/日本語切替辞書（Googleクチコミ・パピーパーティー新料金・NAP・動物取扱業W登録完全同期） */
+        /* ワンクリック英語/日本語切替辞書（パピーパーティー新料金・NAP・動物取扱業W登録完全同期） */
         const I18N_EN = {
             header_sub: 'Small Dog Socialization School & Pet Hotel',
             header_brand: 'CHOCO & MOCA',
@@ -1681,7 +1679,6 @@
             m_nav_hotel: '🏨 Pet Hotel',
             m_nav_school: '🏫 Dog School',
             m_nav_sitter: '🐾 Pet Sitter',
-            g_review_label: 'Google Reviews',
             hero_area_badge: '🚗 Shuttle (~30 min drive): Takaishi, Sakai, Izumi, Osakasayama, Kishiwada, Izumiotsu, Matsubara & South Osaka',
             hero_h1_sub: 'Small Dog Training School, Puppy Party & Kindergarten in Takaishi, Sakai & Izumi',
             hero_h1_main1: 'Small Dog Training School & Puppy Kindergarten',
@@ -1899,13 +1896,14 @@
             return text.length > maxLen ? text.substring(0, maxLen) + '...' : text;
         }
 
+        /* Googleマップ高速マウント（事前接続確立＋先読みロード＋iframe即時描画） */
         function mountGoogleMap() {
             const container = document.getElementById('map-container');
             if (!container || container.dataset.loaded) return;
             container.dataset.loaded = '1';
             container.classList.remove('p-4', 'flex', 'flex-col', 'items-center', 'justify-center', 'text-center', 'bg-emerald-50/70');
             const query = encodeURIComponent('小型犬専門の社会化教室＆ペットホテル チョコ＆モカ 〒592-0004 大阪府高石市高師浜４丁目８−１６');
-            container.innerHTML = `<iframe title="小型犬専門の社会化教室＆ペットホテル チョコ＆モカ 地図" src="https://maps.google.com/maps?q=${query}&hl=ja&z=16&output=embed" width="100%" height="100%" style="border:0;min-height:250px;" loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+            container.innerHTML = `<iframe title="小型犬専門の社会化教室＆ペットホテル チョコ＆モカ 地図" src="https://maps.google.com/maps?q=${query}&hl=ja&z=16&output=embed" width="100%" height="100%" style="border:0;min-height:250px;" loading="eager" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
         }
 
         function setAgreementState(checked) {
@@ -2010,7 +2008,7 @@
                 }, 250);
             }
 
-            /* Googleマップは画面接近時のみ自動マウント（初期LCP・INPへの負荷を排除） */
+            /* Googleマップは画面の1200px手前で自動先読みマウント（スクロール到達時には表示完了） */
             const mapTarget = document.getElementById('map-container');
             if (mapTarget && 'IntersectionObserver' in window) {
                 const mapObserver = new IntersectionObserver((entries, obs) => {
@@ -2018,7 +2016,7 @@
                         mountGoogleMap();
                         obs.disconnect();
                     }
-                }, { rootMargin: '600px' });
+                }, { rootMargin: '1200px' });
                 mapObserver.observe(mapTarget);
             }
 
